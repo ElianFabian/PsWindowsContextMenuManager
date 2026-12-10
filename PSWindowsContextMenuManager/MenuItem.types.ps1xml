@@ -1,0 +1,21 @@
+<Types>
+  <Type>
+    <Name>Wcm.MenuItem</Name>
+    <Members>
+      <MemberSet>
+        <Name>PSStandardMembers</Name>
+        <Members>
+          <PropertySet>
+            <Name>DefaultDisplayPropertySet</Name>
+            <ReferencedProperties>
+              <Name>Target</Name>
+              <Name>Type</Name>
+              <Name>KeyPath</Name>
+              <Name>Name</Name>
+            </ReferencedProperties>
+          </PropertySet>
+        </Members>
+      </MemberSet>
+    </Members>
+  </Type>
+</Types>

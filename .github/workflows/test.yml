@@ -1,0 +1,18 @@
+name: Test Windows module
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Pester for both hosts
+        shell: pwsh
+        run: Save-Module -Name Pester -RequiredVersion 5.7.1 -Repository PSGallery -Path $env:RUNNER_TEMP -Force
+      - name: Test package in Windows PowerShell 5.1
+        shell: powershell
+        run: ./tests/Invoke-Tests.ps1 -PesterManifest "$env:RUNNER_TEMP/Pester/5.7.1/Pester.psd1"
+      - name: Test package in PowerShell 7
+        shell: pwsh
+        run: ./tests/Invoke-Tests.ps1 -PesterManifest "$env:RUNNER_TEMP/Pester/5.7.1/Pester.psd1"

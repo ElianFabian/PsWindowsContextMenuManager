@@ -1,0 +1,3879 @@
+{
+  "date": "2026-12-10",
+  "windows": {
+    "version": "26H2",
+    "build": "26300.9974",
+    "registry_view": "64-bit HKEY_CLASSES_ROOT (merged)"
+  },
+  "registry": {
+    "roots": {
+      "desktop": {
+        "path": "HKEY_CLASSES_ROOT\\DesktopBackground\\shell",
+        "tree": {
+          "values": {},
+          "children": {
+            ".SpotlightLearnMore": {
+              "values": {
+                "CommandStateSync": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "ExplorerCommandHandler": {
+                  "type": "REG_SZ",
+                  "data": "{5C6B744C-4CD1-5EA7-BDC6-0E6679A956BF}"
+                },
+                "Position": {
+                  "type": "REG_SZ",
+                  "data": "Bottom"
+                }
+              },
+              "children": {}
+            },
+            ".SpotlightNextImage": {
+              "values": {
+                "CommandStateSync": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "ExplorerCommandHandler": {
+                  "type": "REG_SZ",
+                  "data": "{2ECAB2B4-B6A8-5482-0AE6-D1A5BF594B00}"
+                },
+                "Position": {
+                  "type": "REG_SZ",
+                  "data": "Bottom"
+                }
+              },
+              "children": {}
+            },
+            "Display": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\display.dll,-4",
+                  "localized": "&Display settings"
+                },
+                "Icon": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "%SystemRoot%\\System32\\display.dll,-1"
+                },
+                "Position": {
+                  "type": "REG_SZ",
+                  "data": "Bottom"
+                },
+                "SettingsUri": {
+                  "type": "REG_SZ",
+                  "data": "ms-settings:display"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "DelegateExecute": {
+                      "type": "REG_SZ",
+                      "data": "{556FF0D6-A1EE-49E5-9FA4-90AE116AD744}"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "EditStickers": {
+              "values": {
+                "CommandStateSync": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "ExplorerCommandHandler": {
+                  "type": "REG_SZ",
+                  "data": "{3C0E1E28-51F1-4130-98AC-0FBFB5FE4638}"
+                }
+              },
+              "children": {}
+            },
+            "Personalize": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%systemroot%\\system32\\themecpl.dll,-10",
+                  "localized": "Pe&rsonalize"
+                },
+                "HideInSafeMode": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "Icon": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "%systemroot%\\system32\\themecpl.dll,-1"
+                },
+                "Position": {
+                  "type": "REG_SZ",
+                  "data": "Bottom"
+                },
+                "SettingsURI": {
+                  "type": "REG_SZ",
+                  "data": "ms-settings:personalization"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "DelegateExecute": {
+                      "type": "REG_SZ",
+                      "data": "{556FF0D6-A1EE-49E5-9FA4-90AE116AD744}"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "PowerShell7x64": {
+              "values": {
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "&PowerShell 7"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+                },
+                "ExtendedSubCommandsKey": {
+                  "type": "REG_SZ",
+                  "data": "Directory\\ContextMenus\\PowerShell7x64"
+                }
+              },
+              "children": {}
+            }
+          }
+        }
+      },
+      "file": {
+        "path": "HKEY_CLASSES_ROOT\\*\\shell",
+        "tree": {
+          "values": {},
+          "children": {
+            "afirma.sign": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Firmar con Autofirma"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\Autofirma\\Autofirma\\Autofirma.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "C:\\Program Files\\Autofirma\\Autofirma\\Autofirma.exe sign -gui -i \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "ANotepad++64": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Notepad++ Context menu"
+                },
+                "ExplorerCommandHandler": {
+                  "type": "REG_SZ",
+                  "data": "{B298D29A-A6ED-11DE-BA8C-A68E55D89593}"
+                },
+                "NeverDefault": {
+                  "type": "REG_SZ",
+                  "data": ""
+                }
+              },
+              "children": {}
+            },
+            "Open with JetBrains Rider": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Edit with JetBrains Rider"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin\\rider64.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin\\rider64.exe\" \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "pintohomefile": {
+              "values": {
+                "CommandStateHandler": {
+                  "type": "REG_SZ",
+                  "data": "{b455f46e-e4af-4035-b0a4-cf18d2f6f28e}"
+                },
+                "CommandStateSync": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-51608",
+                  "localized": "Add to &Favorites"
+                },
+                "NeverDefault": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "SkipCloudDownload": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "DelegateExecute": {
+                      "type": "REG_SZ",
+                      "data": "{b455f46e-e4af-4035-b0a4-cf18d2f6f28e}"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "removeproperties": {
+              "values": {
+                "ProgrammaticAccessOnly": {
+                  "type": "REG_SZ",
+                  "data": "Apartment"
+                }
+              },
+              "children": {
+                "DropTarget": {
+                  "values": {
+                    "CLSID": {
+                      "type": "REG_SZ",
+                      "data": "{09a28848-0e97-4cef-b950-cea037161155}"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "UpdateEncryptionSettingsWork": {
+              "values": {
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "System.StorageProviderId:<>\"network\" AND System.StorageProviderProtectionMode:<>1 AND System.StorageProviderProtectionMode:<>2"
+                },
+                "AttributeMask": {
+                  "type": "REG_DWORD",
+                  "data": 8192
+                },
+                "AttributeValue": {
+                  "type": "REG_DWORD",
+                  "data": 8192
+                },
+                "ExtendedSubCommandsKey": {
+                  "type": "REG_SZ",
+                  "data": "*\\shell\\UpdateEncryptionSettingsWork"
+                },
+                "ImpliedSelectionModel": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "@efscore.dll,-101",
+                  "localized": "File ownership"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Player"
+                },
+                "Position": {
+                  "type": "REG_SZ",
+                  "data": "Bottom"
+                }
+              },
+              "children": {
+                "Shell": {
+                  "values": {},
+                  "children": {
+                    "Decrypt": {
+                      "values": {
+                        "AttributeMask": {
+                          "type": "REG_DWORD",
+                          "data": 8192
+                        },
+                        "AttributeValue": {
+                          "type": "REG_DWORD",
+                          "data": 8192
+                        },
+                        "CommandStateHandler": {
+                          "type": "REG_SZ",
+                          "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                        },
+                        "Icon": {
+                          "type": "REG_SZ",
+                          "data": "edputil.dll,-1002"
+                        },
+                        "MUIVerb": {
+                          "type": "REG_SZ",
+                          "data": "@efscore.dll,-103",
+                          "localized": "Personal"
+                        },
+                        "ShowAsDisabledIfHidden": {
+                          "type": "REG_SZ",
+                          "data": ""
+                        },
+                        "UpdateType": {
+                          "type": "REG_DWORD",
+                          "data": 0
+                        }
+                      },
+                      "children": {
+                        "command": {
+                          "values": {
+                            "DelegateExecute": {
+                              "type": "REG_SZ",
+                              "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                            }
+                          },
+                          "children": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "folder": {
+        "path": "HKEY_CLASSES_ROOT\\Directory\\shell",
+        "tree": {
+          "values": {
+            "": {
+              "type": "REG_SZ",
+              "data": "none"
+            }
+          },
+          "children": {
+            "AddToPlaylistVLC": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Add to VLC media player's Playlist"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "\"C:\\Program Files\\VideoLAN\\VLC\\vlc.exe\",0"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Player"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\VideoLAN\\VLC\\vlc.exe\" --started-from-file --playlist-enqueue \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "AnyCode": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@C:\\Program Files (x86)\\Common Files\\Microsoft Shared\\MSEnv\\1033\\VSLauncherUI.dll,-1002",
+                  "localized": "Open with &Visual Studio"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files (x86)\\Common Files\\Microsoft Shared\\MSEnv\\VSLauncher.exe,-105"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files (x86)\\Common Files\\Microsoft Shared\\MSEnv\\VSLauncher.exe\" \"%1\" source:Explorer"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "cmd": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-8506",
+                  "localized": "Open command &window here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "HideBasedOnVelocityId": {
+                  "type": "REG_DWORD",
+                  "data": 6527944
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "cmd.exe /s /k pushd \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "find": {
+              "values": {
+                "LegacyDisable": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "SuppressionPolicy": {
+                  "type": "REG_DWORD",
+                  "data": 128
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\Explorer.exe"
+                    },
+                    "DelegateExecute": {
+                      "type": "REG_SZ",
+                      "data": "{a015411a-f97d-4ef3-8425-8a38d022aebc}"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "git_gui": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Open Git &GUI here"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\Git\\cmd\\git-gui.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\Git\\cmd\\git-gui.exe\" \"--working-dir\" \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "git_shell": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Open Git Ba&sh here"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\Git\\git-bash.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\Git\\git-bash.exe\" \"--cd=%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "JetBrains Rider": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Open Folder as JetBrains Rider Project"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin\\rider64.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin\\rider64.exe\" \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "PlayWithVLC": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Play with VLC media player"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "\"C:\\Program Files\\VideoLAN\\VLC\\vlc.exe\",0"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Player"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\VideoLAN\\VLC\\vlc.exe\" --started-from-file --no-playlist-enqueue \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "Powershell": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-8508",
+                  "localized": "Open Power&Shell window here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "ShowBasedOnVelocityId": {
+                  "type": "REG_DWORD",
+                  "data": 6527944
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "powershell.exe -noexit -WorkingDirectory \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "PowerShell7x64": {
+              "values": {
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "&PowerShell 7"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+                },
+                "ExtendedSubCommandsKey": {
+                  "type": "REG_SZ",
+                  "data": "Directory\\ContextMenus\\PowerShell7x64"
+                }
+              },
+              "children": {}
+            },
+            "UpdateEncryptionSettings": {
+              "values": {
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "System.StorageProviderId:<>\"network\" AND System.StorageProviderProtectionMode:<>1 AND System.StorageProviderProtectionMode:<>2"
+                },
+                "AttributeMask": {
+                  "type": "REG_DWORD",
+                  "data": 8192
+                },
+                "AttributeValue": {
+                  "type": "REG_DWORD",
+                  "data": 8192
+                },
+                "ExtendedSubCommandsKey": {
+                  "type": "REG_SZ",
+                  "data": "Directory\\shell\\UpdateEncryptionSettings"
+                },
+                "ImpliedSelectionModel": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                },
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "@efscore.dll,-101",
+                  "localized": "File ownership"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Player"
+                },
+                "Position": {
+                  "type": "REG_SZ",
+                  "data": "Bottom"
+                }
+              },
+              "children": {
+                "Shell": {
+                  "values": {},
+                  "children": {
+                    "Decrypt": {
+                      "values": {
+                        "AttributeMask": {
+                          "type": "REG_DWORD",
+                          "data": 8192
+                        },
+                        "AttributeValue": {
+                          "type": "REG_DWORD",
+                          "data": 8192
+                        },
+                        "CommandStateHandler": {
+                          "type": "REG_SZ",
+                          "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                        },
+                        "Icon": {
+                          "type": "REG_SZ",
+                          "data": "edputil.dll,-1002"
+                        },
+                        "MUIVerb": {
+                          "type": "REG_SZ",
+                          "data": "@efscore.dll,-103",
+                          "localized": "Personal"
+                        },
+                        "ShowAsDisabledIfHidden": {
+                          "type": "REG_SZ",
+                          "data": ""
+                        },
+                        "UpdateType": {
+                          "type": "REG_DWORD",
+                          "data": 0
+                        }
+                      },
+                      "children": {
+                        "command": {
+                          "values": {
+                            "DelegateExecute": {
+                              "type": "REG_SZ",
+                              "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                            }
+                          },
+                          "children": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "WizTree": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Wi&zTree"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\WizTree\\WizTree64.exe,0"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\WizTree\\WizTree64.exe\" \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "WSL": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@wsl.exe,-2",
+                  "localized": "Open &Linux shell here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "wsl.exe --cd \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "drive": {
+        "path": "HKEY_CLASSES_ROOT\\Drive\\shell",
+        "tree": {
+          "values": {
+            "": {
+              "type": "REG_SZ",
+              "data": "none"
+            }
+          },
+          "children": {
+            "change-passphrase": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\fvewiz.dll,-971",
+                  "localized": "Change BitLocker password"
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "(System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#On OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Encrypting OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Suspended) AND System.Volume.BitLockerCanChangePassphraseByProxy:=System.StructuredQueryType.Boolean#True"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\bdechangepin.exe -pw %1"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "change-pin": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\fvewiz.dll,-970",
+                  "localized": "Change BitLocker PIN"
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "(System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#On OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Encrypting OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Suspended) AND System.Volume.BitLockerCanChangePin:=System.StructuredQueryType.Boolean#True"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\bdechangepin.exe"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "cmd": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-8506",
+                  "localized": "Open command &window here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "HideBasedOnVelocityId": {
+                  "type": "REG_DWORD",
+                  "data": 6527944
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "cmd.exe /s /k pushd \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "encrypt-bde": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\fvewiz.dll,-920",
+                  "localized": "Turn on &BitLocker"
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "(System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Off OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#OnPreProvisioned) AND System.Volume.BitLockerRequiresAdmin:=System.StructuredQueryType.Boolean#False"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\BitLockerWizard.exe %1 T"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "encrypt-bde-elev": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\fvewiz.dll,-920",
+                  "localized": "Turn on &BitLocker"
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "(System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Off OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#OnPreProvisioned) AND System.Volume.BitLockerRequiresAdmin:=System.StructuredQueryType.Boolean#True"
+                },
+                "HasLUAShield": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\BitLockerWizardElev.exe %1 T"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "find": {
+              "values": {
+                "LegacyDisable": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "SuppressionPolicy": {
+                  "type": "REG_DWORD",
+                  "data": 128
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\Explorer.exe"
+                    },
+                    "DelegateExecute": {
+                      "type": "REG_SZ",
+                      "data": "{a015411a-f97d-4ef3-8425-8a38d022aebc}"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "manage-bde": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\fvewiz.dll,-949",
+                  "localized": "Manage &BitLocker"
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#On OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Encrypting OR System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Suspended"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\control.exe /name Microsoft.BitLockerDriveEncryption /page ?InitialVolume==%1"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "pintohome": {
+              "values": {
+                "CommandStateHandler": {
+                  "type": "REG_SZ",
+                  "data": "{b455f46e-e4af-4035-b0a4-cf18d2f6f28e}"
+                },
+                "CommandStateSync": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-51377",
+                  "localized": "Pin to Quick access"
+                },
+                "NeverDefault": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "SkipCloudDownload": {
+                  "type": "REG_DWORD",
+                  "data": 0
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "DelegateExecute": {
+                      "type": "REG_SZ",
+                      "data": "{b455f46e-e4af-4035-b0a4-cf18d2f6f28e}"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "Powershell": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-8508",
+                  "localized": "Open Power&Shell window here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "ShowBasedOnVelocityId": {
+                  "type": "REG_DWORD",
+                  "data": 6527944
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "powershell.exe -noexit -WorkingDirectory \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "PowerShell7x64": {
+              "values": {
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "&PowerShell 7"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+                },
+                "ExtendedSubCommandsKey": {
+                  "type": "REG_SZ",
+                  "data": "Directory\\ContextMenus\\PowerShell7x64"
+                }
+              },
+              "children": {}
+            },
+            "resume-bde": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\fvewiz.dll,-921",
+                  "localized": "Resume &BitLocker protection"
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Suspended AND System.Volume.BitLockerRequiresAdmin:=System.StructuredQueryType.Boolean#False"
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\BitLockerWizard.exe %1 V"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "resume-bde-elev": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\fvewiz.dll,-921",
+                  "localized": "Resume &BitLocker protection"
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "System.Volume.BitLockerProtection:=System.Volume.BitLockerProtection#Suspended AND System.Volume.BitLockerRequiresAdmin:=System.StructuredQueryType.Boolean#True"
+                },
+                "HasLUAShield": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\BitLockerWizardElev.exe %1 V"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "unlock-bde": {
+              "values": {
+                "": {
+                  "type": "REG_EXPAND_SZ",
+                  "data": "@%SystemRoot%\\System32\\bdeunlock.exe,-100",
+                  "localized": "&Unlock Drive..."
+                },
+                "AppliesTo": {
+                  "type": "REG_SZ",
+                  "data": "System.Volume.BitLockerProtection:=6"
+                },
+                "DefaultAppliesTo": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "MultiSelectModel": {
+                  "type": "REG_SZ",
+                  "data": "Single"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_EXPAND_SZ",
+                      "data": "%SystemRoot%\\System32\\bdeunlock.exe %1"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "WizTree": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Wi&zTree"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "\"C:\\Program Files\\WizTree\\WizTree64.exe\", 0"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\WizTree\\WizTree64.exe\" \"%1\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "WSL": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@wsl.exe,-2",
+                  "localized": "Open &Linux shell here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "wsl.exe --cd \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "background": {
+        "path": "HKEY_CLASSES_ROOT\\Directory\\Background\\shell",
+        "tree": {
+          "values": {},
+          "children": {
+            "AnyCode": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@C:\\Program Files (x86)\\Common Files\\Microsoft Shared\\MSEnv\\1033\\VSLauncherUI.dll,-1002",
+                  "localized": "Open with &Visual Studio"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files (x86)\\Common Files\\Microsoft Shared\\MSEnv\\VSLauncher.exe,-105"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files (x86)\\Common Files\\Microsoft Shared\\MSEnv\\VSLauncher.exe\" \"%V\" source:ExplorerBackground"
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "cmd": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-8506",
+                  "localized": "Open command &window here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "HideBasedOnVelocityId": {
+                  "type": "REG_DWORD",
+                  "data": 6527944
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "cmd.exe /s /k pushd \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "git_gui": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Open Git &GUI here"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\Git\\cmd\\git-gui.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\Git\\cmd\\git-gui.exe\" \"--working-dir\" \"%v.\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "git_shell": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Open Git Ba&sh here"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\Git\\git-bash.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\Git\\git-bash.exe\" \"--cd=%v.\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "JetBrains Rider": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Open Folder as JetBrains Rider Project"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin\\rider64.exe"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\JetBrains\\JetBrains Rider 2025.3.3\\bin\\rider64.exe\" \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "Powershell": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@shell32.dll,-8508",
+                  "localized": "Open Power&Shell window here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "ShowBasedOnVelocityId": {
+                  "type": "REG_DWORD",
+                  "data": 6527944
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "powershell.exe -noexit -WorkingDirectory \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "PowerShell7x64": {
+              "values": {
+                "ExtendedSubCommandsKey": {
+                  "type": "REG_SZ",
+                  "data": "Directory\\ContextMenus\\PowerShell7x64"
+                },
+                "MUIVerb": {
+                  "type": "REG_SZ",
+                  "data": "&PowerShell 7"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+                }
+              },
+              "children": {}
+            },
+            "WizTree": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "Wi&zTree"
+                },
+                "Icon": {
+                  "type": "REG_SZ",
+                  "data": "C:\\Program Files\\WizTree\\WizTree64.exe,0"
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "\"C:\\Program Files\\WizTree\\WizTree64.exe\" \"%W\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            },
+            "WSL": {
+              "values": {
+                "": {
+                  "type": "REG_SZ",
+                  "data": "@wsl.exe,-2",
+                  "localized": "Open &Linux shell here"
+                },
+                "Extended": {
+                  "type": "REG_SZ",
+                  "data": ""
+                },
+                "NoWorkingDirectory": {
+                  "type": "REG_SZ",
+                  "data": ""
+                }
+              },
+              "children": {
+                "command": {
+                  "values": {
+                    "": {
+                      "type": "REG_SZ",
+                      "data": "wsl.exe --cd \"%V\""
+                    }
+                  },
+                  "children": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "referenced_cascades": {
+      "Directory\\ContextMenus\\PowerShell7x64": {
+        "values": {},
+        "children": {
+          "shell": {
+            "values": {},
+            "children": {
+              "openpwsh": {
+                "values": {
+                  "MUIVerb": {
+                    "type": "REG_SZ",
+                    "data": "Open &here"
+                  },
+                  "Icon": {
+                    "type": "REG_SZ",
+                    "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+                  }
+                },
+                "children": {
+                  "command": {
+                    "values": {
+                      "": {
+                        "type": "REG_SZ",
+                        "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe -NoExit -RemoveWorkingDirectoryTrailingCharacter -WorkingDirectory \"%V!\" -Command \"$host.UI.RawUI.WindowTitle = 'PowerShell 7 (x64)'\""
+                      }
+                    },
+                    "children": {}
+                  }
+                }
+              },
+              "runas": {
+                "values": {
+                  "MUIVerb": {
+                    "type": "REG_SZ",
+                    "data": "Open here as &Administrator"
+                  },
+                  "Icon": {
+                    "type": "REG_SZ",
+                    "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+                  },
+                  "HasLUAShield": {
+                    "type": "REG_SZ",
+                    "data": ""
+                  }
+                },
+                "children": {
+                  "command": {
+                    "values": {
+                      "": {
+                        "type": "REG_SZ",
+                        "data": "C:\\Program Files\\PowerShell\\7\\pwsh.exe -NoExit -RemoveWorkingDirectoryTrailingCharacter -WorkingDirectory \"%V!\" -Command \"$host.UI.RawUI.WindowTitle = 'PowerShell 7 (x64)'\""
+                      }
+                    },
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "*\\shell\\UpdateEncryptionSettingsWork": {
+        "values": {
+          "AppliesTo": {
+            "type": "REG_SZ",
+            "data": "System.StorageProviderId:<>\"network\" AND System.StorageProviderProtectionMode:<>1 AND System.StorageProviderProtectionMode:<>2"
+          },
+          "AttributeMask": {
+            "type": "REG_DWORD",
+            "data": 8192
+          },
+          "AttributeValue": {
+            "type": "REG_DWORD",
+            "data": 8192
+          },
+          "ExtendedSubCommandsKey": {
+            "type": "REG_SZ",
+            "data": "*\\shell\\UpdateEncryptionSettingsWork"
+          },
+          "ImpliedSelectionModel": {
+            "type": "REG_DWORD",
+            "data": 0
+          },
+          "MUIVerb": {
+            "type": "REG_SZ",
+            "data": "@efscore.dll,-101",
+            "localized": "File ownership"
+          },
+          "MultiSelectModel": {
+            "type": "REG_SZ",
+            "data": "Player"
+          },
+          "Position": {
+            "type": "REG_SZ",
+            "data": "Bottom"
+          }
+        },
+        "children": {
+          "Shell": {
+            "values": {},
+            "children": {
+              "Decrypt": {
+                "values": {
+                  "AttributeMask": {
+                    "type": "REG_DWORD",
+                    "data": 8192
+                  },
+                  "AttributeValue": {
+                    "type": "REG_DWORD",
+                    "data": 8192
+                  },
+                  "CommandStateHandler": {
+                    "type": "REG_SZ",
+                    "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                  },
+                  "Icon": {
+                    "type": "REG_SZ",
+                    "data": "edputil.dll,-1002"
+                  },
+                  "MUIVerb": {
+                    "type": "REG_SZ",
+                    "data": "@efscore.dll,-103",
+                    "localized": "Personal"
+                  },
+                  "ShowAsDisabledIfHidden": {
+                    "type": "REG_SZ",
+                    "data": ""
+                  },
+                  "UpdateType": {
+                    "type": "REG_DWORD",
+                    "data": 0
+                  }
+                },
+                "children": {
+                  "command": {
+                    "values": {
+                      "DelegateExecute": {
+                        "type": "REG_SZ",
+                        "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                      }
+                    },
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Directory\\shell\\UpdateEncryptionSettings": {
+        "values": {
+          "AppliesTo": {
+            "type": "REG_SZ",
+            "data": "System.StorageProviderId:<>\"network\" AND System.StorageProviderProtectionMode:<>1 AND System.StorageProviderProtectionMode:<>2"
+          },
+          "AttributeMask": {
+            "type": "REG_DWORD",
+            "data": 8192
+          },
+          "AttributeValue": {
+            "type": "REG_DWORD",
+            "data": 8192
+          },
+          "ExtendedSubCommandsKey": {
+            "type": "REG_SZ",
+            "data": "Directory\\shell\\UpdateEncryptionSettings"
+          },
+          "ImpliedSelectionModel": {
+            "type": "REG_DWORD",
+            "data": 0
+          },
+          "MUIVerb": {
+            "type": "REG_SZ",
+            "data": "@efscore.dll,-101",
+            "localized": "File ownership"
+          },
+          "MultiSelectModel": {
+            "type": "REG_SZ",
+            "data": "Player"
+          },
+          "Position": {
+            "type": "REG_SZ",
+            "data": "Bottom"
+          }
+        },
+        "children": {
+          "Shell": {
+            "values": {},
+            "children": {
+              "Decrypt": {
+                "values": {
+                  "AttributeMask": {
+                    "type": "REG_DWORD",
+                    "data": 8192
+                  },
+                  "AttributeValue": {
+                    "type": "REG_DWORD",
+                    "data": 8192
+                  },
+                  "CommandStateHandler": {
+                    "type": "REG_SZ",
+                    "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                  },
+                  "Icon": {
+                    "type": "REG_SZ",
+                    "data": "edputil.dll,-1002"
+                  },
+                  "MUIVerb": {
+                    "type": "REG_SZ",
+                    "data": "@efscore.dll,-103",
+                    "localized": "Personal"
+                  },
+                  "ShowAsDisabledIfHidden": {
+                    "type": "REG_SZ",
+                    "data": ""
+                  },
+                  "UpdateType": {
+                    "type": "REG_DWORD",
+                    "data": 0
+                  }
+                },
+                "children": {
+                  "command": {
+                    "values": {
+                      "DelegateExecute": {
+                        "type": "REG_SZ",
+                        "data": "{5B6D1451-B1E1-4372-90F5-88E541B4DAB9}"
+                      }
+                    },
+                    "children": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "classic_queries": {
+    "desktop": {
+      "sample": "Shell desktop namespace",
+      "modes": {
+        "ordinary": [
+          {
+            "label": "Open with &Visual Studio",
+            "canonical": "AnyCode",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git &GUI here",
+            "canonical": "git_gui",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git Ba&sh here",
+            "canonical": "git_shell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Folder as JetBrains Rider Project",
+            "canonical": "JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Ne&w",
+            "canonical": "New",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Ne&w",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "&Display settings",
+            "canonical": "Display",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Pe&rsonalize",
+            "canonical": "Personalize",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ],
+        "extended": [
+          {
+            "label": "Open with &Visual Studio",
+            "canonical": "AnyCode",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git &GUI here",
+            "canonical": "git_gui",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git Ba&sh here",
+            "canonical": "git_shell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Folder as JetBrains Rider Project",
+            "canonical": "JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Power&Shell window here",
+            "canonical": "Powershell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open &Linux shell here",
+            "canonical": "WSL",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Ne&w",
+            "canonical": "New",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Ne&w",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "&Display settings",
+            "canonical": "Display",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Pe&rsonalize",
+            "canonical": "Personalize",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ]
+      },
+      "method": "IShellFolder.CreateViewObject(IContextMenu)"
+    },
+    "file": {
+      "sample": "C:\\Users\\PC\\Documents\\GitHub\\PsWindowsContextMenuManager\\.gitattributes",
+      "modes": {
+        "ordinary": [
+          {
+            "label": "Open wit&h",
+            "canonical": "openas",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Open",
+            "canonical": "open",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Edit",
+            "canonical": "edit",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Firmar con Autofirma",
+            "canonical": "afirma.sign",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Edit with &Notepad++",
+            "canonical": "ANotepad++64",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Edit with JetBrains Rider",
+            "canonical": "Open with JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Add to &Favorites",
+            "canonical": "pintohomefile",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Copy &as path",
+            "canonical": "copyaspath",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Share",
+            "canonical": "Windows.ModernShare",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Restore previous &versions",
+            "canonical": "PreviousVersions",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Se&nd to",
+            "canonical": "sendto",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Cu&t",
+            "canonical": "cut",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Copy",
+            "canonical": "copy",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Create &shortcut",
+            "canonical": "link",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Delete",
+            "canonical": "delete",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Rena&me",
+            "canonical": "rename",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ],
+        "extended": [
+          {
+            "label": "Open wit&h",
+            "canonical": "openas",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Open",
+            "canonical": "open",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Edit",
+            "canonical": "edit",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Firmar con Autofirma",
+            "canonical": "afirma.sign",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Edit with &Notepad++",
+            "canonical": "ANotepad++64",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Edit with JetBrains Rider",
+            "canonical": "Open with JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Add to &Favorites",
+            "canonical": "pintohomefile",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Copy &as path",
+            "canonical": "copyaspath",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Share",
+            "canonical": "Windows.ModernShare",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Restore previous &versions",
+            "canonical": "PreviousVersions",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Se&nd to",
+            "canonical": "sendto",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Cu&t",
+            "canonical": "cut",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Copy",
+            "canonical": "copy",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Create &shortcut",
+            "canonical": "link",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Delete",
+            "canonical": "delete",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Rena&me",
+            "canonical": "rename",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ]
+      },
+      "method": "IShellFolder.GetUIObjectOf(IContextMenu)"
+    },
+    "folder": {
+      "sample": "C:\\Users\\PC\\Documents\\GitHub\\PsWindowsContextMenuManager\\docs",
+      "modes": {
+        "ordinary": [
+          {
+            "label": "&Open",
+            "canonical": "open",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Pin to &Quick access",
+            "canonical": "pintohome",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Add to VLC media player's Playlist",
+            "canonical": "AddToPlaylistVLC",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open with &Visual Studio",
+            "canonical": "AnyCode",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git &GUI here",
+            "canonical": "git_gui",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git Ba&sh here",
+            "canonical": "git_shell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Folder as JetBrains Rider Project",
+            "canonical": "JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Play with VLC media player",
+            "canonical": "PlayWithVLC",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Open &here",
+                "canonical": "openpwsh",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Open here as &Administrator",
+                "canonical": "runas",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "7-Zip",
+            "canonical": "SevenZip",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Add to archive...",
+                "canonical": "SevenZipCompress",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress and email...",
+                "canonical": "SevenZipCompressEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"docs.7z\"",
+                "canonical": "SevenZipCompressTo7z",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"docs.7z\" and email",
+                "canonical": "SevenZipCompressTo7zEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"docs.zip\"",
+                "canonical": "SevenZipCompressToZip",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"docs.zip\" and email",
+                "canonical": "SevenZipCompressToZipEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "CRC SHA",
+                "canonical": "SevenZip.Checksum",
+                "enabled": true,
+                "submenu": true,
+                "children": [
+                  {
+                    "label": "CRC-32",
+                    "canonical": "SevenZip.Checksum.Calc.CRC32",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "CRC-64",
+                    "canonical": "SevenZip.Checksum.Calc.CRC64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "XXH64",
+                    "canonical": "SevenZip.Checksum.Calc.XXH64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "MD5",
+                    "canonical": "SevenZip.Checksum.Calc.MD5",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-1",
+                    "canonical": "SevenZip.Checksum.Calc.SHA1",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-384",
+                    "canonical": "SevenZip.Checksum.Calc.SHA384",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-512",
+                    "canonical": "SevenZip.Checksum.Calc.SHA512",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA3-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA3-256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "BLAKE2sp",
+                    "canonical": "SevenZip.Checksum.Calc.BLAKE2sp",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "*",
+                    "canonical": "SevenZip.Checksum.Calc.*",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256 -> docs.sha256",
+                    "canonical": "SevenZip.Checksum.Generate.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "Test archive : Checksum",
+                    "canonical": "SevenZip.Checksum.Test.Hash",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Restore previous &versions",
+            "canonical": "PreviousVersions",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Include in library",
+            "canonical": null,
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Retrieving libraries...",
+                "canonical": "PinToStartScreen",
+                "enabled": false,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "&Pin to Start",
+            "canonical": "PinToStartScreen",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Copy &as path",
+            "canonical": "copyaspath",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Se&nd to",
+            "canonical": "sendto",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Bluetooth device",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Cu&t",
+            "canonical": "cut",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Copy",
+            "canonical": "copy",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Create &shortcut",
+            "canonical": "link",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Delete",
+            "canonical": "delete",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Rena&me",
+            "canonical": "rename",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ],
+        "extended": [
+          {
+            "label": "&Open",
+            "canonical": "open",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open in new &process",
+            "canonical": "opennewprocess",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Pin to &Quick access",
+            "canonical": "pintohome",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Add to VLC media player's Playlist",
+            "canonical": "AddToPlaylistVLC",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open with &Visual Studio",
+            "canonical": "AnyCode",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git &GUI here",
+            "canonical": "git_gui",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git Ba&sh here",
+            "canonical": "git_shell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Folder as JetBrains Rider Project",
+            "canonical": "JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Play with VLC media player",
+            "canonical": "PlayWithVLC",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Power&Shell window here",
+            "canonical": "Powershell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Open &here",
+                "canonical": "openpwsh",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Open here as &Administrator",
+                "canonical": "runas",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Open &Linux shell here",
+            "canonical": "WSL",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "7-Zip",
+            "canonical": "SevenZip",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Add to archive...",
+                "canonical": "SevenZipCompress",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress and email...",
+                "canonical": "SevenZipCompressEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"docs.7z\"",
+                "canonical": "SevenZipCompressTo7z",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"docs.7z\" and email",
+                "canonical": "SevenZipCompressTo7zEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"docs.zip\"",
+                "canonical": "SevenZipCompressToZip",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"docs.zip\" and email",
+                "canonical": "SevenZipCompressToZipEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "CRC SHA",
+                "canonical": "SevenZip.Checksum",
+                "enabled": true,
+                "submenu": true,
+                "children": [
+                  {
+                    "label": "CRC-32",
+                    "canonical": "SevenZip.Checksum.Calc.CRC32",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "CRC-64",
+                    "canonical": "SevenZip.Checksum.Calc.CRC64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "XXH64",
+                    "canonical": "SevenZip.Checksum.Calc.XXH64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "MD5",
+                    "canonical": "SevenZip.Checksum.Calc.MD5",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-1",
+                    "canonical": "SevenZip.Checksum.Calc.SHA1",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-384",
+                    "canonical": "SevenZip.Checksum.Calc.SHA384",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-512",
+                    "canonical": "SevenZip.Checksum.Calc.SHA512",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA3-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA3-256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "BLAKE2sp",
+                    "canonical": "SevenZip.Checksum.Calc.BLAKE2sp",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "*",
+                    "canonical": "SevenZip.Checksum.Calc.*",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256 -> docs.sha256",
+                    "canonical": "SevenZip.Checksum.Generate.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "Test archive : Checksum",
+                    "canonical": "SevenZip.Checksum.Test.Hash",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Restore previous &versions",
+            "canonical": "PreviousVersions",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Include in library",
+            "canonical": null,
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Retrieving libraries...",
+                "canonical": "PinToStartScreen",
+                "enabled": false,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "&Pin to Start",
+            "canonical": "PinToStartScreen",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Copy &as path",
+            "canonical": "copyaspath",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Se&nd to",
+            "canonical": "sendto",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Bluetooth device",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Cu&t",
+            "canonical": "cut",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Copy",
+            "canonical": "copy",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Create &shortcut",
+            "canonical": "link",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Delete",
+            "canonical": "delete",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Rena&me",
+            "canonical": "rename",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ]
+      },
+      "method": "IShellFolder.GetUIObjectOf(IContextMenu)"
+    },
+    "drive": {
+      "sample": "C:\\",
+      "modes": {
+        "ordinary": [
+          {
+            "label": "&Open",
+            "canonical": "open",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Pin to &Quick access",
+            "canonical": "pintohome",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Turn on &BitLocker",
+            "canonical": "encrypt-bde-elev",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Open &here",
+                "canonical": "openpwsh",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Open here as &Administrator",
+                "canonical": "runas",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Restore previous &versions",
+            "canonical": "PreviousVersions",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "7-Zip",
+            "canonical": "SevenZip",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Add to archive...",
+                "canonical": "SevenZipCompress",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress and email...",
+                "canonical": "SevenZipCompressEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"C_.7z\"",
+                "canonical": "SevenZipCompressTo7z",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"C_.7z\" and email",
+                "canonical": "SevenZipCompressTo7zEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"C_.zip\"",
+                "canonical": "SevenZipCompressToZip",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"C_.zip\" and email",
+                "canonical": "SevenZipCompressToZipEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "CRC SHA",
+                "canonical": "SevenZip.Checksum",
+                "enabled": true,
+                "submenu": true,
+                "children": [
+                  {
+                    "label": "CRC-32",
+                    "canonical": "SevenZip.Checksum.Calc.CRC32",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "CRC-64",
+                    "canonical": "SevenZip.Checksum.Calc.CRC64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "XXH64",
+                    "canonical": "SevenZip.Checksum.Calc.XXH64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "MD5",
+                    "canonical": "SevenZip.Checksum.Calc.MD5",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-1",
+                    "canonical": "SevenZip.Checksum.Calc.SHA1",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-384",
+                    "canonical": "SevenZip.Checksum.Calc.SHA384",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-512",
+                    "canonical": "SevenZip.Checksum.Calc.SHA512",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA3-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA3-256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "BLAKE2sp",
+                    "canonical": "SevenZip.Checksum.Calc.BLAKE2sp",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "*",
+                    "canonical": "SevenZip.Checksum.Calc.*",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256 -> C_.sha256",
+                    "canonical": "SevenZip.Checksum.Generate.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "Test archive : Checksum",
+                    "canonical": "SevenZip.Checksum.Test.Hash",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "&Pin to Start",
+            "canonical": "PinToStartScreen",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Form&at...",
+            "canonical": "format",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Copy",
+            "canonical": "copy",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Create &shortcut",
+            "canonical": "link",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Rena&me",
+            "canonical": "rename",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ],
+        "extended": [
+          {
+            "label": "&Open",
+            "canonical": "open",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open in new &process",
+            "canonical": "opennewprocess",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Pin to &Quick access",
+            "canonical": "pintohome",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Turn on &BitLocker",
+            "canonical": "encrypt-bde-elev",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Power&Shell window here",
+            "canonical": "Powershell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Open &here",
+                "canonical": "openpwsh",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Open here as &Administrator",
+                "canonical": "runas",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Open &Linux shell here",
+            "canonical": "WSL",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Restore previous &versions",
+            "canonical": "PreviousVersions",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "7-Zip",
+            "canonical": "SevenZip",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Add to archive...",
+                "canonical": "SevenZipCompress",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress and email...",
+                "canonical": "SevenZipCompressEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"C_.7z\"",
+                "canonical": "SevenZipCompressTo7z",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"C_.7z\" and email",
+                "canonical": "SevenZipCompressTo7zEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Add to \"C_.zip\"",
+                "canonical": "SevenZipCompressToZip",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "Compress to \"C_.zip\" and email",
+                "canonical": "SevenZipCompressToZipEmail",
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              },
+              {
+                "label": "CRC SHA",
+                "canonical": "SevenZip.Checksum",
+                "enabled": true,
+                "submenu": true,
+                "children": [
+                  {
+                    "label": "CRC-32",
+                    "canonical": "SevenZip.Checksum.Calc.CRC32",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "CRC-64",
+                    "canonical": "SevenZip.Checksum.Calc.CRC64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "XXH64",
+                    "canonical": "SevenZip.Checksum.Calc.XXH64",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "MD5",
+                    "canonical": "SevenZip.Checksum.Calc.MD5",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-1",
+                    "canonical": "SevenZip.Checksum.Calc.SHA1",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-384",
+                    "canonical": "SevenZip.Checksum.Calc.SHA384",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-512",
+                    "canonical": "SevenZip.Checksum.Calc.SHA512",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA3-256",
+                    "canonical": "SevenZip.Checksum.Calc.SHA3-256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "BLAKE2sp",
+                    "canonical": "SevenZip.Checksum.Calc.BLAKE2sp",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "*",
+                    "canonical": "SevenZip.Checksum.Calc.*",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "SHA-256 -> C_.sha256",
+                    "canonical": "SevenZip.Checksum.Generate.SHA256",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  },
+                  {
+                    "label": "Test archive : Checksum",
+                    "canonical": "SevenZip.Checksum.Test.Hash",
+                    "enabled": true,
+                    "submenu": false,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "&Pin to Start",
+            "canonical": "PinToStartScreen",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Form&at...",
+            "canonical": "format",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&Copy",
+            "canonical": "copy",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Create &shortcut",
+            "canonical": "link",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Rena&me",
+            "canonical": "rename",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ]
+      },
+      "method": "IShellFolder.GetUIObjectOf(IContextMenu)"
+    },
+    "background": {
+      "sample": "C:\\Users\\PC\\Documents\\GitHub\\PsWindowsContextMenuManager",
+      "modes": {
+        "ordinary": [
+          {
+            "label": "Open with &Visual Studio",
+            "canonical": "AnyCode",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git &GUI here",
+            "canonical": "git_gui",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git Ba&sh here",
+            "canonical": "git_shell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Folder as JetBrains Rider Project",
+            "canonical": "JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Ne&w",
+            "canonical": "New",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Ne&w",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ],
+        "extended": [
+          {
+            "label": "Open with &Visual Studio",
+            "canonical": "AnyCode",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git &GUI here",
+            "canonical": "git_gui",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Git Ba&sh here",
+            "canonical": "git_shell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Folder as JetBrains Rider Project",
+            "canonical": "JetBrains Rider",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open Power&Shell window here",
+            "canonical": "Powershell",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "&PowerShell 7",
+            "canonical": "PowerShell7x64",
+            "enabled": true,
+            "submenu": true,
+            "children": []
+          },
+          {
+            "label": "Wi&zTree",
+            "canonical": "WizTree",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Open &Linux shell here",
+            "canonical": "WSL",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          },
+          {
+            "label": "Ne&w",
+            "canonical": "New",
+            "enabled": true,
+            "submenu": true,
+            "children": [
+              {
+                "label": "Ne&w",
+                "canonical": null,
+                "enabled": true,
+                "submenu": false,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "P&roperties",
+            "canonical": "properties",
+            "enabled": true,
+            "submenu": false,
+            "children": []
+          }
+        ]
+      },
+      "method": "IShellFolder.CreateViewObject(IContextMenu)"
+    }
+  },
+  "primary_visual_observations": {
+    "file": {
+      "main": [
+        "Cut",
+        "Copy",
+        "Rename",
+        "Share",
+        "Delete",
+        "Open",
+        "Open with",
+        "Copy as path",
+        "Compress to",
+        "Add to Favorites",
+        "Properties",
+        "App extensions",
+        "Customize menu"
+      ],
+      "extensions": [
+        "Editar en el Bloc de notas",
+        "Edit with Notepad++",
+        "Unlock with File Locksmith",
+        "Rename with PowerRename",
+        "Open with Code",
+        "Manage extensions"
+      ]
+    },
+    "folder": {
+      "main": [
+        "Cut",
+        "Copy",
+        "Rename",
+        "Delete",
+        "Open",
+        "Open in new tab",
+        "Open in new window",
+        "Copy as path",
+        "Compress to",
+        "Pin to Quick access",
+        "Pin to Start",
+        "Properties",
+        "App extensions",
+        "Customize menu"
+      ],
+      "extensions": [
+        "Open project in ChatGPT",
+        "Unlock with File Locksmith",
+        "Rename with PowerRename",
+        "Abrir en Terminal",
+        "Open with Code",
+        "Manage extensions"
+      ]
+    },
+    "background": {
+      "main": [
+        "View",
+        "Sort by",
+        "Group by",
+        "Refresh",
+        "Undo Rename",
+        "New",
+        "Properties",
+        "App extensions",
+        "Customize menu"
+      ],
+      "extensions": [
+        "Rename with PowerRename",
+        "Abrir en Terminal",
+        "Open with Code",
+        "Manage extensions"
+      ]
+    },
+    "drive": {
+      "main": [
+        "Copy",
+        "Rename",
+        "Open",
+        "Open in new tab",
+        "Open in new window",
+        "Turn on BitLocker",
+        "Format...",
+        "Pin to Quick access",
+        "Pin to Start",
+        "Properties",
+        "Customize menu"
+      ],
+      "extensions": null
+    },
+    "desktop": null
+  },
+  "by_registration": {
+    "desktop": {
+      ".SpotlightLearnMore": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unverified",
+        "note": "ExplorerCommandHandler and CommandStateSync. Handler-dependent. No matching verb was returned."
+      },
+      ".SpotlightNextImage": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unverified",
+        "note": "ExplorerCommandHandler and CommandStateSync. Handler-dependent. No matching verb was returned."
+      },
+      "Display": {
+        "classic": "Ordinary",
+        "classic_label": "&Display settings",
+        "primary": "Unverified",
+        "note": "Settings URI and a command child with DelegateExecute."
+      },
+      "EditStickers": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unverified",
+        "note": "ExplorerCommandHandler and CommandStateSync. The handler’s reason for absence was not established."
+      },
+      "Personalize": {
+        "classic": "Ordinary",
+        "classic_label": "Pe&rsonalize",
+        "primary": "Unverified",
+        "note": "Settings URI and DelegateExecute. HideInSafeMode is present."
+      },
+      "PowerShell7x64": {
+        "classic": "Ordinary",
+        "classic_label": "&PowerShell 7",
+        "primary": "Unverified",
+        "note": "References the shared PowerShell 7 cascade via ExtendedSubCommandsKey. The desktop also inherits this verb name from Directory\\Background. The supplying key is ambiguous."
+      }
+    },
+    "file": {
+      "afirma.sign": {
+        "classic": "Ordinary",
+        "classic_label": "Firmar con Autofirma",
+        "primary": "Unseen",
+        "note": "Plain command text and icon."
+      },
+      "ANotepad++64": {
+        "classic": "Ordinary",
+        "classic_label": "Edit with &Notepad++",
+        "primary": "App extensions",
+        "note": "ExplorerCommandHandler with no command child. The Shell supplied the application-specific label."
+      },
+      "Open with JetBrains Rider": {
+        "classic": "Ordinary",
+        "classic_label": "Edit with JetBrains Rider",
+        "primary": "Unseen",
+        "note": "Plain command text and icon."
+      },
+      "pintohomefile": {
+        "classic": "Ordinary",
+        "classic_label": "Add to &Favorites",
+        "primary": "Main",
+        "note": "CommandStateHandler plus DelegateExecute. No default command string."
+      },
+      "removeproperties": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "ProgrammaticAccessOnly is present, with data “Apartment”. Its DropTarget child holds a CLSID."
+      },
+      "UpdateEncryptionSettingsWork": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "AppliesTo and attribute mask/value 8192. File ownership cascade with a Decrypt child."
+      }
+    },
+    "folder": {
+      "AddToPlaylistVLC": {
+        "classic": "Ordinary",
+        "classic_label": "Add to VLC media player's Playlist",
+        "primary": "Unseen",
+        "note": "Static command with MultiSelectModel=Player."
+      },
+      "AnyCode": {
+        "classic": "Ordinary",
+        "classic_label": "Open with &Visual Studio",
+        "primary": "Unseen",
+        "note": "Static Visual Studio verb. “Open with Code” in App extensions names a different application."
+      },
+      "cmd": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "Extended together with HideBasedOnVelocityId=6527944. Absent in both queries."
+      },
+      "find": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "LegacyDisable and SuppressionPolicy=128 alongside a populated command and DelegateExecute."
+      },
+      "git_gui": {
+        "classic": "Ordinary",
+        "classic_label": "Open Git &GUI here",
+        "primary": "Unseen",
+        "note": "Static Git GUI command with an icon."
+      },
+      "git_shell": {
+        "classic": "Ordinary",
+        "classic_label": "Open Git Ba&sh here",
+        "primary": "Unseen",
+        "note": "Static Git Bash command with an icon."
+      },
+      "JetBrains Rider": {
+        "classic": "Ordinary",
+        "classic_label": "Open Folder as JetBrains Rider Project",
+        "primary": "Unseen",
+        "note": "Static folder-project command and icon."
+      },
+      "PlayWithVLC": {
+        "classic": "Ordinary",
+        "classic_label": "Play with VLC media player",
+        "primary": "Unseen",
+        "note": "Static command with MultiSelectModel=Player."
+      },
+      "Powershell": {
+        "classic": "Extended only",
+        "classic_label": "Open Power&Shell window here",
+        "primary": "Unseen",
+        "note": "Extended together with ShowBasedOnVelocityId=6527944."
+      },
+      "PowerShell7x64": {
+        "classic": "Ordinary",
+        "classic_label": "&PowerShell 7",
+        "primary": "Unseen",
+        "note": "References the shared PowerShell 7 cascade via ExtendedSubCommandsKey."
+      },
+      "UpdateEncryptionSettings": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "AppliesTo and attribute mask/value 8192. File ownership cascade with a Decrypt child."
+      },
+      "WizTree": {
+        "classic": "Ordinary",
+        "classic_label": "Wi&zTree",
+        "primary": "Unseen",
+        "note": "Static executable command with an icon."
+      },
+      "WSL": {
+        "classic": "Extended only",
+        "classic_label": "Open &Linux shell here",
+        "primary": "Unseen",
+        "note": "Extended. Its command text is present even in ordinary mode when the item is absent."
+      }
+    },
+    "drive": {
+      "change-passphrase": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "Conditional BitLocker action with AppliesTo and Single selection."
+      },
+      "change-pin": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "Conditional BitLocker action with AppliesTo and Single selection."
+      },
+      "cmd": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "Extended together with HideBasedOnVelocityId=6527944. Absent in both queries."
+      },
+      "encrypt-bde": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Main, shared label",
+        "note": "Same label as the elevated variant. AppliesTo selects the branch where BitLockerRequiresAdmin is false."
+      },
+      "encrypt-bde-elev": {
+        "classic": "Ordinary",
+        "classic_label": "Turn on &BitLocker",
+        "primary": "Main, shared label",
+        "note": "Same label as its sibling. AppliesTo requires BitLockerRequiresAdmin=true. HasLUAShield is present."
+      },
+      "find": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "LegacyDisable and SuppressionPolicy=128 alongside a populated command and DelegateExecute."
+      },
+      "manage-bde": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "AppliesTo selects active, encrypting or suspended protection. Explorer reported Off on C:."
+      },
+      "pintohome": {
+        "classic": "Ordinary",
+        "classic_label": "Pin to &Quick access",
+        "primary": "Main",
+        "note": "CommandStateHandler and DelegateExecute. The displayed action depends on pin state."
+      },
+      "Powershell": {
+        "classic": "Extended only",
+        "classic_label": "Open Power&Shell window here",
+        "primary": "Unseen",
+        "note": "Extended together with ShowBasedOnVelocityId=6527944."
+      },
+      "PowerShell7x64": {
+        "classic": "Ordinary",
+        "classic_label": "&PowerShell 7",
+        "primary": "Unseen",
+        "note": "References the shared PowerShell 7 cascade via ExtendedSubCommandsKey."
+      },
+      "resume-bde": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "AppliesTo requires suspended protection and the non-elevated branch."
+      },
+      "resume-bde-elev": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "AppliesTo requires suspended protection and the elevated branch. HasLUAShield is present."
+      },
+      "unlock-bde": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "AppliesTo requires a different protection state. DefaultAppliesTo is also present."
+      },
+      "WizTree": {
+        "classic": "Ordinary",
+        "classic_label": "Wi&zTree",
+        "primary": "Unseen",
+        "note": "Static executable command with an icon."
+      },
+      "WSL": {
+        "classic": "Extended only",
+        "classic_label": "Open &Linux shell here",
+        "primary": "Unseen",
+        "note": "Extended. Its command text is present even in ordinary mode when the item is absent."
+      }
+    },
+    "background": {
+      "AnyCode": {
+        "classic": "Ordinary",
+        "classic_label": "Open with &Visual Studio",
+        "primary": "Unseen",
+        "note": "Static Visual Studio verb. “Open with Code” in App extensions names a different application."
+      },
+      "cmd": {
+        "classic": "No match",
+        "classic_label": null,
+        "primary": "Unseen",
+        "note": "Extended together with HideBasedOnVelocityId=6527944. Absent in both queries."
+      },
+      "git_gui": {
+        "classic": "Ordinary",
+        "classic_label": "Open Git &GUI here",
+        "primary": "Unseen",
+        "note": "Static Git GUI command with an icon."
+      },
+      "git_shell": {
+        "classic": "Ordinary",
+        "classic_label": "Open Git Ba&sh here",
+        "primary": "Unseen",
+        "note": "Static Git Bash command with an icon."
+      },
+      "JetBrains Rider": {
+        "classic": "Ordinary",
+        "classic_label": "Open Folder as JetBrains Rider Project",
+        "primary": "Unseen",
+        "note": "Static folder-project command and icon."
+      },
+      "Powershell": {
+        "classic": "Extended only",
+        "classic_label": "Open Power&Shell window here",
+        "primary": "Unseen",
+        "note": "Extended together with ShowBasedOnVelocityId=6527944."
+      },
+      "PowerShell7x64": {
+        "classic": "Ordinary",
+        "classic_label": "&PowerShell 7",
+        "primary": "Unseen",
+        "note": "References the shared PowerShell 7 cascade via ExtendedSubCommandsKey."
+      },
+      "WizTree": {
+        "classic": "Ordinary",
+        "classic_label": "Wi&zTree",
+        "primary": "Unseen",
+        "note": "Static executable command with an icon."
+      },
+      "WSL": {
+        "classic": "Extended only",
+        "classic_label": "Open &Linux shell here",
+        "primary": "Unseen",
+        "note": "Extended. Its command text is present even in ordinary mode when the item is absent."
+      }
+    }
+  }
+}

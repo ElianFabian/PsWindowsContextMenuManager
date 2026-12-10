@@ -1,3 +1,0 @@
-function Set-WindowsContextMenuItemProperty {
-    
-}

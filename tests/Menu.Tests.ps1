@@ -1,0 +1,411 @@
+param([string] $ModuleManifest)
+
+# All mutable views are redirected before each test, including the effective view.
+Describe 'Wcm public API' {
+    BeforeAll {
+        $manifestPath = $ModuleManifest
+        if (!$manifestPath) {
+            $manifestPath = Join-Path (Split-Path $PSScriptRoot) 'PSWindowsContextMenuManager/PSWindowsContextMenuManager.psd1'
+        }
+        $module = Import-Module $manifestPath -Force -PassThru -ErrorAction Stop
+        $expectedExports = 'ConvertTo-WcmRegistryPath','Copy-WcmItem','Get-WcmChildItem','Get-WcmItem','Invoke-WcmItem',
+            'Move-WcmItem','New-WcmItem','Remove-WcmItem','Set-WcmItemProperty','Split-WcmKeyPath',
+            'Test-WcmCommandItem','Test-WcmGroupItem','Test-WcmKeyPath'
+        function Assert-Equal($Actual, $Expected) {
+            if (![object]::Equals($Actual, $Expected)) { throw "Expected [$Expected], got [$Actual]." }
+        }
+        function Assert-Fails([scriptblock] $Run, [string] $Pattern) {
+            # Pester 5 isolates test scopes, so a preference assigned in BeforeEach
+            # is not guaranteed to reach this helper's scope, especially on PS 7.
+            # Make non-terminating WriteError output terminating for the assertion.
+            $ErrorActionPreference = 'Stop'
+            try { & $Run } catch {
+                if ($_.Exception.Message -notmatch $Pattern) { throw "Unexpected error: $_" }
+                return
+            }
+            throw "Expected an error matching '$Pattern'."
+        }
+        function Set-FixtureValue($Key, $Name, $Value, $Kind = 'String') {
+            $handle = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey("$fixture\$Key")
+            try { $handle.SetValue($Name, $Value, $Kind) } finally { $handle.Dispose() }
+        }
+        function Get-FixtureSnapshot($Relative = '') {
+            $path = $fixture
+            if ($Relative) { $path += "\$Relative" }
+            $handle = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($path)
+            if (!$handle) { return }
+            try {
+                "K|$Relative"
+                foreach ($name in ($handle.GetValueNames() | Sort-Object)) {
+                    $raw = $handle.GetValue($name, $null, 'DoNotExpandEnvironmentNames')
+                    "V|$name|$($handle.GetValueKind($name))|$raw"
+                }
+                foreach ($child in ($handle.GetSubKeyNames() | Sort-Object)) {
+                    $next = $child
+                    if ($Relative) { $next = "$Relative\$child" }
+                    Get-FixtureSnapshot $next
+                }
+            } finally { $handle.Dispose() }
+        }
+    }
+
+    BeforeEach {
+        $ErrorActionPreference = 'Stop'
+        $fixture = 'Software\Wcm.Tests.' + [guid]::NewGuid().ToString('N')
+        $root = [Microsoft.Win32.Registry]::CurrentUser
+        $h = $root.CreateSubKey($fixture)
+        try { $h.SetValue('FixtureOwner', $fixture) } finally { $h.Dispose() }
+        foreach ($scope in 'CurrentUser','LocalMachine','Effective') {
+            $root.CreateSubKey("$fixture\$scope").Dispose()
+        }
+        Set-FixtureValue 'sentinel' 'keep' 'unchanged'
+        & $module {
+            param($base)
+            $script:productionStores = $script:stores
+            $script:stores = @{}
+            foreach ($scope in 'CurrentUser','LocalMachine','Effective') {
+                $script:stores[$scope] = @{ Hive = 'CurrentUser'; Name = 'HKEY_CURRENT_USER'; Anchor = "$base\$scope" }
+            }
+        } $fixture
+    }
+    AfterEach {
+        & $module { $script:stores = $script:productionStores }
+        if ($fixture -cnotmatch '^Software\\Wcm\.Tests\.[0-9a-f]{32}$') { throw 'Refusing fixture cleanup outside the test prefix.' }
+        $h = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($fixture)
+        try { Assert-Equal $h.GetValue('FixtureOwner') $fixture } finally { $h.Dispose() }
+        $sentinel = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\sentinel")
+        try { Assert-Equal $sentinel.GetValue('keep') 'unchanged' } finally { $sentinel.Dispose() }
+        [Microsoft.Win32.Registry]::CurrentUser.DeleteSubKeyTree($fixture)
+    }
+
+    It 'exports exactly the public contract and supports each literal target' {
+        Assert-Equal (($module.ExportedFunctions.Keys | Sort-Object) -join ',') (($expectedExports | Sort-Object) -join ',')
+        foreach ($entry in @{ File='*'; Directory='Directory'; Desktop='Directory\Background'; Drive='Drive' }.GetEnumerator()) {
+            Assert-Equal (ConvertTo-WcmRegistryPath -Target $entry.Key) "Registry::HKEY_CURRENT_USER\$fixture\Effective\$($entry.Value)"
+            $item = New-WcmItem -Target $entry.Key -Key Demo -Name Demo -Command 'demo "%1"'
+            Assert-Equal $item.Target $entry.Key
+            Assert-Equal $item.Scope 'CurrentUser'
+            Assert-Equal $item.PSObject.TypeNames[0] 'Wcm.MenuItem'
+            Assert-Equal $item.Type 'Command'
+            Assert-Equal $item.ParentKeyPath ''
+            Assert-Equal $item.Metadata.Count 0
+            Assert-Equal (ConvertTo-WcmRegistryPath -Target $entry.Key -Scope CurrentUser -LiteralKeyPath Demo) $item.RegistryPath
+        }
+    }
+
+    It 'walks supported groups with batch, pipeline, depth and literal paths' {
+        $group = New-WcmItem -Target File -Type Group -Key Tools -Name 'My tools' -Extended -Position Top
+        $leaf = New-WcmItem -Target File -ParentLiteralKeyPath Tools -Key 'A [1]' -Name Leaf -Command 'tool "%1"'
+        $null = New-WcmItem -Target File -Type Group -ParentLiteralKeyPath Tools -Key More -Name More
+        $null = New-WcmItem -Target File -ParentLiteralKeyPath Tools/More -Key Deep -Name Deep -Command probe
+        $read = @{Target='File'; Scope='CurrentUser'}
+        Assert-Equal (Get-WcmItem @read -LiteralKeyPath Tools).ChildCount 2
+        Assert-Equal ($leaf.IsExtended) $false
+        Assert-Equal ($group.IsExtended) $true
+        Assert-Equal (@(Get-WcmChildItem @read -LiteralKeyPath Tools -Depth 0 -Recurse).Count) 2
+        Assert-Equal (@(Get-WcmChildItem @read -LiteralKeyPath Tools -Depth 1).Count) 3
+        Assert-Equal ((Get-WcmChildItem @read -LiteralKeyPath 'Tools/A [1]').KeyPath) $leaf.KeyPath
+        Assert-Equal (('Tools','missing' | Test-WcmKeyPath @read) -join ',') 'True,False'
+        Assert-Equal ((Test-WcmGroupItem @read -LiteralKeyPath 'Tools','Tools/A [1]') -join ',') 'True,False'
+        Assert-Equal ((Test-WcmCommandItem @read -LiteralKeyPath 'Tools','Tools/A [1]') -join ',') 'False,True'
+        Assert-Equal (Split-WcmKeyPath -LiteralKeyPath 'Tools/More/Deep') 'Tools\More'
+        Assert-Equal (Split-WcmKeyPath -LiteralKeyPath 'Tools/More/Deep' -Leaf) 'Deep'
+        Assert-Equal (Split-WcmKeyPath -LiteralKeyPath 'Tools') ''
+    }
+
+    It 'updates only supplied fields and round-trips string metadata' {
+        $item = New-WcmItem -Target Directory -Key Edit -Name Edit -Command 'a "%1"' -Extended -Position Top -IconPath 'shell32.dll,5' -Metadata @{Project='tools'; Date='2026-01-02T03:04:05Z'}
+        $changed = $item | Set-WcmItemProperty -Name 'New label' -Metadata @{'any key'='  '; Count='literal'; Project='editor'}
+        Assert-Equal $changed.Key 'Edit'
+        Assert-Equal $changed.Name 'New label'
+        Assert-Equal $changed.Command 'a "%1"'
+        Assert-Equal $changed.Metadata['any key'] '  '
+        Assert-Equal $changed.Metadata['Date'] '2026-01-02T03:04:05Z'
+        Assert-Equal $changed.Metadata['Project'] 'editor'
+        $changed = $changed | Set-WcmItemProperty -Extended:$false -Position '' -IconPath '' -Command '"C:\A B.exe" "%1"' -RemoveMetadataKey 'any key','Count','Project','Date'
+        Assert-Equal $changed.IsExtended $false
+        Assert-Equal $changed.IconPath $null
+        Assert-Equal $changed.Position $null
+        Assert-Equal $changed.Metadata.Count 0
+        Assert-Equal $changed.Command '"C:\A B.exe" "%1"'
+        $handle = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\Directory\shell\Edit")
+        try { Assert-Equal ($handle.GetValueNames() -contains 'PSWindowsContextMenuManager.Metadata') $false }
+        finally { $handle.Dispose() }
+    }
+
+    It 'refuses duplicate keys, invalid paths, wrong parents and incompatible fields atomically' {
+        $item = New-WcmItem -Target File -Key Leaf -Name Leaf -Command original
+        $group = New-WcmItem -Target File -Key Group -Name Group -Type Group
+        $saved = (Get-FixtureSnapshot) -join "\n"
+        Assert-Fails { New-WcmItem -Target File -Key LEAF -Name Other -Command example } 'already exists'
+        Assert-Fails { New-WcmItem -Target File -Key 'fake/leaf' -Name Demo -Command example } 'single key segment'
+        Assert-Fails { New-WcmItem -Target File -Key 'missing' -Name Demo } 'command line'
+        Assert-Fails { New-WcmItem -Target File -ParentLiteralKeyPath Leaf -Key Child -Name X -Command X } 'group'
+        Assert-Fails { New-WcmItem -Target File -ParentLiteralKeyPath Group -Key Child -Name X -Command X -Extended } 'root'
+        Assert-Fails { $group | Set-WcmItemProperty -Name Changed -Command bad } 'command items'
+        Assert-Fails { $group | Set-WcmItemProperty -Command bad -WhatIf } 'command items'
+        Assert-Fails { New-WcmItem -Target File -Type Group -Key Another -Name Group -Command bad -WhatIf } 'command items'
+        Assert-Fails { $item | Set-WcmItemProperty -Name Changed -Metadata @{ invalid=123 } } 'string'
+        Assert-Fails { $item | Set-WcmItemProperty -Scope LocalMachine -Name Changed } 'conflicts'
+        foreach ($bad in '..','/x','a\\b','HKCU:/x',"x$([char]0)y") {
+            if ($bad -eq 'HKCU:/x') {
+                Assert-Fails { Remove-WcmItem -Target File -LiteralKeyPath $bad } 'supported|Invalid'
+            } else { Assert-Fails { Split-WcmKeyPath -LiteralKeyPath $bad } 'Invalid' }
+        }
+        Assert-Equal ((Get-FixtureSnapshot) -join "\n") $saved
+    }
+
+    It 'previews every write without creating containers, changing values or removing keys' {
+        $empty = (Get-FixtureSnapshot) -join "\n"
+        New-WcmItem -Target Drive -Key Tools -Name Tools -Type Group -WhatIf
+        Assert-Equal ((Get-FixtureSnapshot) -join "\n") $empty
+        $item = New-WcmItem -Target File -Key A -Name A -Command a
+        $saved = (Get-FixtureSnapshot) -join "\n"
+        $item | Set-WcmItemProperty -Name B -Metadata @{x='y'} -WhatIf
+        $item | Copy-WcmItem -DestinationKeyPath B -WhatIf
+        $item | Move-WcmItem -DestinationKeyPath B -WhatIf
+        $item | Remove-WcmItem -WhatIf
+        Assert-Equal ((Get-FixtureSnapshot) -join "\n") $saved
+    }
+
+    It 'refuses unknown, delegated, mixed and externally referenced registrations' {
+        $base = 'CurrentUser\*\shell'
+        foreach ($name in 'Programmatic','Delegate','Handler','Mixed','External','List','Empty','Other') {
+            Set-FixtureValue "$base\$name" '' Menu
+            Set-FixtureValue "$base\$name\command" '' command
+        }
+        Set-FixtureValue "$base\Programmatic" ProgrammaticAccessOnly ''
+        Set-FixtureValue "$base\Delegate\command" DelegateExecute '{test}'
+        Set-FixtureValue "$base\Handler" ExplorerCommandHandler '{test}'
+        Set-FixtureValue "$base\Mixed\shell" MUIVerb Mixed
+        Set-FixtureValue "$base\External" ExtendedSubCommandsKey 'Elsewhere'
+        Set-FixtureValue "$base\List" SubCommands 'a;b'
+        Set-FixtureValue "$base\Empty\command" '' ''
+        Set-FixtureValue "$base\Other" OtherValue keep
+        Set-FixtureValue "$base\MetadataOnly" 'PSWindowsContextMenuManager.Metadata' '{"Project":"Tools"}'
+        $saved = (Get-FixtureSnapshot) -join "\n"
+        Assert-Equal (@(Get-WcmChildItem -Target File -Scope CurrentUser).Count) 0
+        foreach ($key in 'Programmatic','Delegate','Handler','Mixed','External','List','Empty','Other','MetadataOnly') {
+            Assert-Equal (Test-WcmKeyPath -Target File -Scope CurrentUser -LiteralKeyPath $key) $false
+            Assert-Fails { Remove-WcmItem -Target File -LiteralKeyPath $key -Recurse } 'supported menu item'
+            Assert-Fails { New-WcmItem -Target File -Key $key -Name X -Command X } 'already exists'
+        }
+        Assert-Equal ((Get-FixtureSnapshot) -join "\n") $saved
+    }
+
+    It 'keeps known children readable and refuses every destructive operation on a mixed group' {
+        $group = New-WcmItem -Target File -Key Group -Name Group -Type Group
+        $null = New-WcmItem -Target File -ParentLiteralKeyPath Group -Key OK -Name OK -Command ok
+        Set-FixtureValue 'CurrentUser\*\shell\Group\shell\Foreign' keep untouched
+        $saved = (Get-FixtureSnapshot) -join "\n"
+        Assert-Equal (Get-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath Group).ChildCount 1
+        Assert-Equal (Get-WcmChildItem -Target File -Scope CurrentUser -LiteralKeyPath Group).Key OK
+        Assert-Fails { $group | Remove-WcmItem -Recurse } 'Unsupported child'
+        Assert-Fails { $group | Copy-WcmItem -DestinationKeyPath Copy } 'Unsupported child'
+        Assert-Fails { $group | Move-WcmItem -DestinationKeyPath Move } 'Unsupported child'
+        Assert-Equal ((Get-FixtureSnapshot) -join "\n") $saved
+    }
+
+    It 'copies and moves complete subtrees with raw value kinds across targets and scopes' {
+        $group = New-WcmItem -Target File -Key Group -Name Group -Type Group
+        $null = New-WcmItem -Target File -ParentLiteralKeyPath Group -Key Child -Name Child -Command child -Metadata @{Color='blue'}
+        Set-FixtureValue 'CurrentUser\*\shell\Group\shell\Child\command' '' '%SystemRoot%\tool.exe "%1"' ExpandString
+        Assert-Fails { $group | Remove-WcmItem } 'Recurse'
+        Assert-Fails { $group | Move-WcmItem -DestinationKeyPath 'Group\Below' } 'inside'
+        $copy = $group | Copy-WcmItem -DestinationTarget Drive -DestinationScope LocalMachine -DestinationKeyPath Copy
+        Assert-Equal $copy.Scope LocalMachine
+        Assert-Equal $copy.ChildCount 1
+        $moved = $copy | Move-WcmItem -DestinationKeyPath Renamed
+        $child = Get-WcmItem -Scope LocalMachine -Target Drive -LiteralKeyPath Renamed/Child
+        Assert-Equal $child.Command '%SystemRoot%\tool.exe "%1"'
+        Assert-Equal $child.Metadata.Color blue
+        $h = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\LocalMachine\Drive\shell\Renamed\shell\Child\command")
+        try { Assert-Equal ($h.GetValueKind('').ToString()) ExpandString } finally { $h.Dispose() }
+        $moved | Remove-WcmItem -Recurse
+        Assert-Equal (@(Get-WcmChildItem -Target Drive -Scope LocalMachine).Count) 0
+        Assert-Equal (Test-WcmGroupItem -Target File -Scope CurrentUser -LiteralKeyPath Group) $true
+    }
+
+    It 'resolves a merged snapshot against physical keys and rejects stale or ambiguous inputs' {
+        foreach ($scope in 'Effective','CurrentUser','LocalMachine') {
+            Set-FixtureValue "$scope\Drive\shell\Same" '' $scope
+            Set-FixtureValue "$scope\Drive\shell\Same\command" '' example
+        }
+        $merged = Get-WcmItem -Target Drive -LiteralKeyPath Same
+        Assert-Equal $merged.Scope Effective
+        Assert-Fails { $merged | Set-WcmItemProperty -Name Wrong } 'physical'
+        $item = $merged | Set-WcmItemProperty -Scope CurrentUser -Name UserOnly
+        Assert-Equal $item.Scope CurrentUser
+        Assert-Equal (Get-WcmItem -Target Drive -Scope LocalMachine -LiteralKeyPath Same).Name LocalMachine
+        Set-FixtureValue 'CurrentUser\Drive\shell\Same\command' DelegateExecute other
+        Assert-Fails { $item | Remove-WcmItem } 'supported'
+    }
+
+    It 'uses the validated logical identity even when a caller changes a snapshot registry path' {
+        $item = New-WcmItem -Target File -Key Mine -Name Mine -Command original
+        $sibling = New-WcmItem -Target File -Key Keep -Name Keep -Command keep
+        $item.RegistryPath = $sibling.RegistryPath
+        $changed = $item | Set-WcmItemProperty -Name Updated
+        Assert-Equal $changed.Key Mine
+        Assert-Equal (Get-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath Keep).Name Keep
+        $item | Remove-WcmItem
+        $null = New-WcmItem -Target File -Key Mine -Name Replacement -Type Group
+        Assert-Fails { $item | Remove-WcmItem -Recurse } 'type.*changed'
+        Assert-Equal (Test-WcmGroupItem -Target File -Scope CurrentUser -LiteralKeyPath Mine) $true
+    }
+
+    It 'does not target machine-only registrations by default or inherit root-only flags into a submenu' {
+        $null = New-WcmItem -Target File -Type Group -Key Parent -Name Parent
+        $shift = New-WcmItem -Target File -Key Shift -Name Shift -Command cmd -Extended
+        $machine = New-WcmItem -Target Drive -Scope LocalMachine -Key Machine -Name Machine -Command example
+        Set-FixtureValue 'Effective\Drive\shell\Machine' '' Machine
+        Set-FixtureValue 'Effective\Drive\shell\Machine\command' '' example
+        $view = Get-WcmItem -Target Drive -LiteralKeyPath Machine
+        $before = (Get-FixtureSnapshot) -join '|'
+        Assert-Fails { $view | Remove-WcmItem } 'physical'
+        Assert-Fails { Remove-WcmItem -Target Drive -LiteralKeyPath Machine } 'supported menu item'
+        Assert-Fails { $shift | Move-WcmItem -DestinationKeyPath Parent/Shift } 'root-only'
+        Assert-Equal ((Get-FixtureSnapshot) -join '|') $before
+        $machine | Remove-WcmItem
+        Assert-Equal (Test-WcmKeyPath -Scope LocalMachine -Target Drive -LiteralKeyPath Machine) $false
+    }
+
+    It 'rejects malformed or non-string stored metadata without losing raw data' {
+        $item = New-WcmItem -Target File -Key A -Name A -Command a
+        foreach ($json in '42','{"k":true}','{"k":"1","K":"2"}','{broken') {
+            Set-FixtureValue 'CurrentUser\*\shell\A' 'PSWindowsContextMenuManager.Metadata' $json
+            $before = (Get-FixtureSnapshot) -join "\n"
+            Assert-Fails { $item | Remove-WcmItem } 'metadata'
+            Assert-Equal ((Get-FixtureSnapshot) -join "\n") $before
+        }
+    }
+
+    It 'completes quoted logical paths and limits parent suggestions to groups' {
+        $null = New-WcmItem -Target File -Key Tools -Name Tools -Type Group
+        $null = New-WcmItem -Target File -ParentLiteralKeyPath Tools -Key "Open Bob's [file]" -Name Open -Command open
+        $null = New-WcmItem -Target File -Scope LocalMachine -Key 'Other scope' -Name 'Machine item' -Command machine
+        $null = New-WcmItem -Target File -Scope LocalMachine -Type Group -Key Tools -Name 'Machine tools'
+        $null = New-WcmItem -Target File -Scope LocalMachine -ParentLiteralKeyPath Tools -Key 'Open Bob''s [file]' -Name 'Machine open' -Command machine
+        $line = "Get-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath Tools\Op"
+        $currentUserResults = (TabExpansion2 $line $line.Length).CompletionMatches
+        Assert-Equal (@($currentUserResults | Where-Object CompletionText -eq "'Tools\Open Bob''s [file]'").Count) 1
+        Assert-Equal ($currentUserResults[0].ToolTip.Contains('CurrentUser')) $true
+        $line = "Get-WcmItem -Target File -Scope LocalMachine -LiteralKeyPath Tools\Op"
+        $machineResults = (TabExpansion2 $line $line.Length).CompletionMatches
+        Assert-Equal (@($machineResults | Where-Object CompletionText -eq "'Tools\Open Bob''s [file]'").Count) 1
+        Assert-Equal ($machineResults[0].ToolTip.Contains('LocalMachine')) $true
+        $line = "Get-WcmItem -Target File -Scope Effective -LiteralKeyPath Tools\Op"
+        $effectiveResults = (TabExpansion2 $line $line.Length).CompletionMatches
+        Assert-Equal (@($effectiveResults | Where-Object CompletionText -eq "'Tools\Open Bob''s [file]'").Count) 1
+        Assert-Equal ($effectiveResults[0].ToolTip.Contains('CurrentUser')) $true
+        Assert-Equal ($effectiveResults[0].ToolTip.Contains('LocalMachine')) $true
+        $line = "Remove-WcmItem -Target File -LiteralKeyPath 'Other"
+        $removeResults = (TabExpansion2 $line $line.Length).CompletionMatches
+        Assert-Equal ($removeResults[0].CompletionText) "'Other scope'"
+        Assert-Equal ($removeResults[0].ToolTip.Contains('LocalMachine')) $true
+        $line = "Remove-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath 'Other"
+        Assert-Equal ((TabExpansion2 $line $line.Length).CompletionMatches.Count) 0
+        $line = 'New-WcmItem -Target File -ParentLiteralKeyPath To'
+        $parentResults = (TabExpansion2 $line $line.Length).CompletionMatches
+        Assert-Equal ($parentResults.CompletionText -contains "'Tools'") $true
+        Assert-Equal ($parentResults[0].ToolTip.Contains('CurrentUser')) $true
+        $null = New-WcmItem -Target Drive -Scope LocalMachine -Type Group -Key DestGroup -Name Destination
+        $line = 'Copy-WcmItem -Target File -LiteralKeyPath Tools -DestinationTarget Drive -DestinationScope LocalMachine -DestinationKeyPath Dest'
+        Assert-Equal ((TabExpansion2 $line $line.Length).CompletionMatches.CompletionText -contains "'DestGroup\'") $true
+        Push-Location $PSScriptRoot
+        try {
+            # Menu.Tests.ps1 exists here. It must never complete a logical menu path.
+            $line = 'Get-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath Menu.Te'
+            Assert-Equal ((TabExpansion2 $line $line.Length).CompletionMatches.Count) 0
+        } finally { Pop-Location }
+    }
+
+    It 'reads the legacy writer layout with empty markers and an executable child beside a commandless child' {
+        $relative = 'CurrentUser\*\shell\file_utils'
+        Set-FixtureValue $relative MUIVerb 'File utils'
+        $path = "Registry::HKEY_CURRENT_USER\$fixture\$relative"
+        $null = New-ItemProperty -LiteralPath $path -Name SubCommands
+        $null = New-ItemProperty -LiteralPath $path -Name Extended
+        Set-FixtureValue "$relative\shell\read_content" '' 'Read content'
+        Set-FixtureValue "$relative\shell\read_content\command" '' 'reader "%1"'
+        Set-FixtureValue "$relative\shell\nothing" '' 'Do nothing'
+        Set-FixtureValue "$relative\shell\nothing\command" '' ''
+        $group = Get-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath file_utils
+        Assert-Equal $group.IsExtended $true
+        Assert-Equal $group.ChildCount 1
+        Assert-Equal (Get-WcmChildItem -Target File -Scope CurrentUser -LiteralKeyPath file_utils).Key read_content
+        Assert-Fails { $group | Remove-WcmItem -Recurse } 'Unsupported child'
+    }
+
+    It 'rolls back both sides if a move fails after copying and beginning removal' {
+        $group = New-WcmItem -Target File -Key Group -Name Group -Type Group
+        $null = New-WcmItem -Target File -ParentLiteralKeyPath Group -Key Child -Name Child -Command child
+        $before = (Get-FixtureSnapshot) -join '|'
+        Mock -ModuleName PSWindowsContextMenuManager Remove-WcmTree {
+            param($Tree)
+            $child = $Tree.Children[0].Location
+            $child.Store.DeleteLeaf("$($child.Path)\command")
+            throw 'Injected interruption after source modification'
+        }
+        Assert-Fails { $group | Move-WcmItem -DestinationKeyPath NewName } 'Injected interruption'
+        Assert-Equal ((Get-FixtureSnapshot) -join '|') $before
+    }
+
+    It 'allows one concurrent creator to win and preserves its complete command' {
+        $null = New-WcmItem -Target Drive -Key Seed -Name Seed -Command example
+        $barrier = [Threading.Barrier]::new(2)
+        $workers = @()
+        $async = @()
+        $compete = {
+            param($manifest, $anchor, $sync, $label)
+            $ErrorActionPreference = 'Stop'
+            $m = Import-Module $manifest -PassThru
+            & $m {
+                param($base)
+                $script:stores = @{ CurrentUser = @{ Hive='CurrentUser'; Name='HKEY_CURRENT_USER'; Anchor="$base\CurrentUser" } }
+            } $anchor
+            if (!$sync.SignalAndWait(10000)) { throw 'Fixture synchronization timed out.' }
+            try { (New-WcmItem -Target Drive -Key Claimed -Name $label -Command $label).Name }
+            catch { 'collision' }
+        }
+        try {
+            foreach ($label in 'writer1','writer2') {
+                $worker = [powershell]::Create()
+                $workers += $worker
+                $null = $worker.AddScript($compete.ToString()).AddArgument($manifestPath).AddArgument($fixture).AddArgument($barrier).AddArgument($label)
+                $async += $worker.BeginInvoke()
+            }
+            $results = @(for ($i=0; $i -lt $workers.Count; $i++) {
+                if (!$async[$i].AsyncWaitHandle.WaitOne(20000)) { throw 'Concurrent creation timed out.' }
+                $workers[$i].EndInvoke($async[$i])
+            })
+            Assert-Equal (@($results | Where-Object { $_ -eq 'collision' }).Count) 1
+            $winner = Get-WcmItem -Target Drive -Scope CurrentUser -LiteralKeyPath Claimed
+            Assert-Equal ($winner.Name -in 'writer1','writer2') $true
+            Assert-Equal $winner.Command $winner.Name
+            Assert-Equal ($results -contains $winner.Name) $true
+        } finally {
+            foreach ($worker in $workers) { $worker.Dispose() }
+            $barrier.Dispose()
+        }
+    }
+
+    It 'reports an unreadable child without treating a failed inspection as an empty group' {
+        $group = New-WcmItem -Target File -Key Group -Name Group -Type Group
+        $null = New-WcmItem -Target File -ParentLiteralKeyPath Group -Key Protected -Name Child -Command child
+        $before = (Get-FixtureSnapshot) -join '|'
+        Mock -ModuleName PSWindowsContextMenuManager Get-WcmShape { throw [UnauthorizedAccessException]::new('Fixture access denied') } -ParameterFilter { $KeyPath -eq 'Group\Protected' }
+        Assert-Fails { Test-WcmKeyPath -Target File -Scope CurrentUser -LiteralKeyPath Group/Protected -ErrorAction Stop } 'access denied'
+        Assert-Fails { $group | Remove-WcmItem -Recurse } 'access denied'
+        Assert-Equal ((Get-FixtureSnapshot) -join '|') $before
+    }
+
+    It 'opens only validated item paths and keeps navigation separate from command execution' {
+        $item = New-WcmItem -Target File -Key 'A [1]' -Name 'Example' -Command 'never-run'
+        Mock -ModuleName PSWindowsContextMenuManager Open-WcmRegistryEditor { param($Path) $Path }
+        $received = Invoke-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath 'A [1]'
+        Assert-Equal $received ($item.RegistryPath.Substring('Registry::'.Length))
+        Assert-Fails { Invoke-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath Missing } 'supported menu item'
+        Assert-MockCalled -ModuleName PSWindowsContextMenuManager Open-WcmRegistryEditor -Times 1 -Exactly -Scope It
+    }
+}
