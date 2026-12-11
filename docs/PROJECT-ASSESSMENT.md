@@ -113,9 +113,9 @@ For example, the following proposed calls create a file menu group, add an annot
 New-WcmItem -Target File -Type Group -Key Tools -Name 'My tools' -Extended
 New-WcmItem -Target File -ParentLiteralKeyPath Tools -Key Inspect -Name 'Inspect file' -Command 'inspector.exe "%1"' -Metadata @{ Project = 'DevTools' }
 
-Get-WcmChildItem -Target File -Scope CurrentUser -LiteralKeyPath Tools -Recurse |
-    Where-Object { $_.Type -eq 'Command' -and $_.Metadata['Project'] -eq 'DevTools' } |
-    Remove-WcmItem -WhatIf
+Get-WcmChildItem -Target File -Scope CurrentUser -LiteralKeyPath Tools -Recurse
+    | Where-Object { $_.Type -eq 'Command' -and $_.Metadata['Project'] -eq 'DevTools' }
+    | Remove-WcmItem -WhatIf
 ```
 
 Logical-path Tab completion uses the bound target and scope. Filtering by target, kind, Shift flag or metadata uses ordinary PowerShell properties and `Where-Object`.
@@ -139,9 +139,9 @@ Set-WcmItemProperty -Target File -LiteralKeyPath 'Tools\Inspect' -Metadata @{ Ca
 Set-WcmItemProperty -Target File -LiteralKeyPath 'Tools\Inspect' -RemoveMetadataKey Category
 
 # Preview a new icon on the current user's file commands tagged for DevTools.
-Get-WcmChildItem -Target File -Scope CurrentUser -Recurse |
-    Where-Object { $_.Type -eq 'Command' -and $_.Metadata['Project'] -eq 'DevTools' } |
-    Set-WcmItemProperty -IconPath 'C:\Icons\devtools.ico' -WhatIf
+Get-WcmChildItem -Target File -Scope CurrentUser -Recurse
+    | Where-Object { $_.Type -eq 'Command' -and $_.Metadata['Project'] -eq 'DevTools' }
+    | Set-WcmItemProperty -IconPath 'C:\Icons\devtools.ico' -WhatIf
 ```
 
 `-Name` changes the visible text. Use `Move-WcmItem` to rename the key or move an item to another parent or Explorer target. The setter edits command text only on commands and permits `-Extended` and `-Position` only on root items.

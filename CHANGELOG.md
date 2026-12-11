@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [0.2.1] - 2026-12-11
+
+### Changed
+
+- `Invoke-WcmItem` now uses Regedit's per-user `LastKey` setting and opens a separate Registry Editor window. The module no longer requires RegJump on `PATH`.
+
+### Compatibility
+
+- `Invoke-WcmItem` may display the elevation prompt configured for Registry Editor on the local Windows installation. Opening Registry Editor can update its saved `LastKey` preference.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

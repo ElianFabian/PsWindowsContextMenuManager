@@ -13,8 +13,8 @@ From the repository root, start separate `powershell.exe -NoProfile` and `pwsh -
 ```powershell
 $PSVersionTable.PSVersion
 $moduleDir = Get-Item -LiteralPath .\PSWindowsContextMenuManager
-$files = Get-ChildItem -LiteralPath $moduleDir.FullName -Recurse -File |
-    Where-Object Extension -in '.ps1', '.psm1'
+$files = Get-ChildItem -LiteralPath $moduleDir.FullName -Recurse -File
+    | Where-Object Extension -in '.ps1', '.psm1'
 foreach ($file in $files) {
     $tokens = $null
     $errors = $null

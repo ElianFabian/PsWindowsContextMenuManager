@@ -20,16 +20,39 @@ function ConvertTo-WcmLogicalPath {
 
 <#
 .SYNOPSIS
-Opens Registry Editor at a registry path using RegJump.
+Opens Registry Editor at a registry path using its per-user LastKey setting.
 .PARAMETER Path
 Validated physical registry path without the PowerShell Registry provider prefix.
 #>
 function Open-WcmRegistryEditor {
     param([string] $Path)
-    $helper = Get-Command regjump.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (-not $helper) { throw 'Install Sysinternals RegJump and place regjump.exe on PATH to use Registry Editor navigation.' }
-    & $helper.Source $Path | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "RegJump exited with code $LASTEXITCODE." }
+    $validHives = 'HKEY_CLASSES_ROOT','HKEY_CURRENT_CONFIG','HKEY_CURRENT_USER','HKEY_LOCAL_MACHINE','HKEY_USERS'
+    $hive = $Path.Split('\')[0]
+    if ($hive -notin $validHives) {
+        throw 'The registry path must begin with a supported HKEY root.'
+    }
+
+    $regedit = Get-Command regedit.exe -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    if (-not $regedit) { throw 'Registry Editor (regedit.exe) was not found.' }
+
+    $settingsPath = 'Software\Microsoft\Windows\CurrentVersion\Applets\Regedit'
+    $settings = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($settingsPath)
+    if (-not $settings) { throw 'Could not open Regedit user settings.' }
+
+    try {
+        $settings.SetValue(
+            'LastKey',
+            "Computer\$Path",
+            [Microsoft.Win32.RegistryValueKind]::String
+        )
+        $settings.Flush()
+    }
+    finally {
+        $settings.Dispose()
+    }
+
+    Start-Process -FilePath $regedit.Source -ArgumentList '/m' | Out-Null
 }
 
 <#

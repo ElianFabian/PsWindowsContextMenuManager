@@ -240,8 +240,8 @@ Use `-Depth` to limit recursive traversal. `-Depth 0` returns direct children; `
 Snapshots are `Wcm.MenuItem` objects. Use `Select-Object *` to inspect every property, or select the usual identity and state fields:
 
 ```powershell
-Get-WcmChildItem -Target File -Scope CurrentUser -Recurse |
-    Select-Object Target, Type, Scope, KeyPath, Name, IsExtended, SelectionMode, AppliesTo
+Get-WcmChildItem -Target File -Scope CurrentUser -Recurse
+    | Select-Object Target, Type, Scope, KeyPath, Name, IsExtended, SelectionMode, AppliesTo
 ```
 
 Groups expose `ChildCount`; commands expose `Command`. Both can expose `IconPath`, `Position`, `AppliesTo`, `IsExtended`, `Scope`, and `Metadata`. Command-only fields such as `SelectionMode` and `ShowUacShield` are null/false for groups.
@@ -289,8 +289,8 @@ Review the preview, then rerun the command without `-WhatIf` to perform the chan
 These commands return one Boolean result per path and can take arrays from the pipeline:
 
 ```powershell
-'ImageTools', 'ImageTools\OptimizePng' |
-    Test-WcmKeyPath -Target File -Scope CurrentUser
+'ImageTools', 'ImageTools\OptimizePng'
+    | Test-WcmKeyPath -Target File -Scope CurrentUser
 
 Test-WcmGroupItem -Target File -LiteralKeyPath ImageTools
 Test-WcmCommandItem -Target File -LiteralKeyPath 'ImageTools\OptimizePng'
@@ -308,7 +308,7 @@ ConvertTo-WcmRegistryPath -Target File -Scope CurrentUser -LiteralKeyPath 'Image
 
 ## Open the registry entry
 
-`Invoke-WcmItem` opens Registry Editor at the supported item's key; it never runs the registered command. This requires the separately installed Sysinternals `regjump.exe` on `PATH`:
+`Invoke-WcmItem` opens a separate Registry Editor window at the supported item's key; it never runs the registered command and does not require RegJump. It sets Regedit's per-user `LastKey` value before starting `regedit.exe /m`. Windows may show its own elevation prompt when Regedit starts, depending on the local Windows configuration. Regedit may update `LastKey` again when the window closes.
 
 ```powershell
 Invoke-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath 'ImageTools\OptimizePng'

@@ -1,7 +1,7 @@
 function Invoke-WcmItem {
     <#
     .SYNOPSIS
-        Open Registry Editor at a supported menu item using RegJump.
+        Open Registry Editor at a supported menu item.
     .EXAMPLE
         Invoke-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath 'Tools\Inspect'
     #>

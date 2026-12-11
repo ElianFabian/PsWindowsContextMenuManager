@@ -23,9 +23,9 @@ $item = New-WcmItem -Target File -ParentLiteralKeyPath MyTextTools -Key OpenText
 
 Get-WcmChildItem -Target File -Scope CurrentUser -LiteralKeyPath MyTextTools
 $item | Set-WcmItemProperty -Name 'Open in Notepad'
-Get-WcmChildItem -Target File -Scope CurrentUser -Recurse |
-    Where-Object { $_.Metadata['Project'] -eq 'TextTools' } |
-    Select-Object Name, Target, Type, Scope, KeyPath
+Get-WcmChildItem -Target File -Scope CurrentUser -Recurse
+    | Where-Object { $_.Metadata['Project'] -eq 'TextTools' }
+    | Select-Object Name, Target, Type, Scope, KeyPath
 
 $group | Remove-WcmItem -Recurse -WhatIf
 # Run the following to remove this example after inspecting the preview.
@@ -63,7 +63,7 @@ Read commands default to `Effective`, the merged `HKEY_CLASSES_ROOT` view. Mutat
 | `Remove-WcmItem` | Remove a supported item. Populated groups require `-Recurse`. |
 | `Test-WcmKeyPath`, `Test-WcmCommandItem`, `Test-WcmGroupItem` | Return one Boolean per path. Access errors are reported separately. |
 | `Split-WcmKeyPath`, `ConvertTo-WcmRegistryPath` | Split a literal logical path or resolve a supported path to its registry location. |
-| `Invoke-WcmItem` | Open Registry Editor at an item's key using a separately installed `regjump.exe` on PATH. [RegJump download](https://learn.microsoft.com/en-us/sysinternals/downloads/regjump) |
+| `Invoke-WcmItem` | Open a separate Registry Editor window at an item's key. It uses Regedit's per-user `LastKey` setting and does not require RegJump. |
 
 See the [Usage Guide](docs/USAGE-GUIDE.md) for examples covering every public command, nested menus, metadata, scope behavior, mutations, and the `AppliesTo` condition DSL.
 

@@ -500,4 +500,62 @@ Describe 'Wcm public API' {
         Assert-Fails { Invoke-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath Missing } 'supported menu item'
         Assert-MockCalled -ModuleName PSWindowsContextMenuManager Open-WcmRegistryEditor -Times 1 -Exactly -Scope It
     }
+
+    It 'sets Regedit LastKey and starts a separate Registry Editor window' {
+        $settingsPath = 'Software\Microsoft\Windows\CurrentVersion\Applets\Regedit'
+        $settings = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($settingsPath, $true)
+        $hadLastKey = $false
+        $oldLastKey = $null
+        $oldKind = [Microsoft.Win32.RegistryValueKind]::String
+        if ($settings) {
+            try {
+                $hadLastKey = $settings.GetValueNames() -contains 'LastKey'
+                if ($hadLastKey) {
+                    $oldLastKey = $settings.GetValue(
+                        'LastKey',
+                        $null,
+                        [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames
+                    )
+                    $oldKind = $settings.GetValueKind('LastKey')
+                }
+            }
+            finally {
+                $settings.Dispose()
+            }
+        }
+
+        try {
+            Mock -ModuleName PSWindowsContextMenuManager Start-Process { }
+            & $module { Open-WcmRegistryEditor 'HKEY_CURRENT_USER\Software\Wcm.Test' }
+
+            $settings = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($settingsPath)
+            try {
+                Assert-Equal (
+                    $settings.GetValue('LastKey')
+                ) 'Computer\HKEY_CURRENT_USER\Software\Wcm.Test'
+            }
+            finally {
+                $settings.Dispose()
+            }
+
+            Assert-MockCalled -ModuleName PSWindowsContextMenuManager Start-Process -Times 1 -Exactly -Scope It -ParameterFilter {
+                $FilePath -match '\\regedit\.exe$' -and $ArgumentList -eq '/m'
+            }
+        }
+        finally {
+            $settings = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($settingsPath)
+            try {
+                if ($hadLastKey) {
+                    $settings.SetValue('LastKey', $oldLastKey, $oldKind)
+                }
+                else {
+                    $settings.DeleteValue('LastKey', $false)
+                }
+                $settings.Flush()
+            }
+            finally {
+                $settings.Dispose()
+            }
+        }
+    }
 }
