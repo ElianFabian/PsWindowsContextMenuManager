@@ -9,7 +9,7 @@ Describe 'Wcm public API' {
         }
         $module = Import-Module $manifestPath -Force -PassThru -ErrorAction Stop
         $expectedExports = 'ConvertTo-WcmRegistryPath','Copy-WcmItem','Get-WcmChildItem','Get-WcmItem','Invoke-WcmItem',
-            'Move-WcmItem','New-WcmItem','Remove-WcmItem','Set-WcmItemProperty','Split-WcmKeyPath',
+            'Move-WcmItem','New-WcmCondition','New-WcmItem','Remove-WcmItem','Set-WcmItemProperty','Split-WcmKeyPath',
             'Test-WcmCommandItem','Test-WcmGroupItem','Test-WcmKeyPath'
         function Assert-Equal($Actual, $Expected) {
             if (![object]::Equals($Actual, $Expected)) { throw "Expected [$Expected], got [$Actual]." }
@@ -114,9 +114,9 @@ Describe 'Wcm public API' {
     }
 
     It 'updates only supplied fields and round-trips string metadata' {
-        $item = New-WcmItem -Target Directory -Key Edit -Name Edit -Command 'a "%1"' -Extended -Position Top -IconPath 'shell32.dll,5' -Metadata @{Project='tools'; Date='2026-01-02T03:04:05Z'}
+        $item = New-WcmItem -Target Directory -Key EditItem -Name Edit -Command 'a "%1"' -Extended -Position Top -IconPath 'shell32.dll,5' -Metadata @{Project='tools'; Date='2026-01-02T03:04:05Z'}
         $changed = $item | Set-WcmItemProperty -Name 'New label' -Metadata @{'any key'='  '; Count='literal'; Project='editor'}
-        Assert-Equal $changed.Key 'Edit'
+        Assert-Equal $changed.Key 'EditItem'
         Assert-Equal $changed.Name 'New label'
         Assert-Equal $changed.Command 'a "%1"'
         Assert-Equal $changed.Metadata['any key'] '  '
@@ -128,9 +128,101 @@ Describe 'Wcm public API' {
         Assert-Equal $changed.Position $null
         Assert-Equal $changed.Metadata.Count 0
         Assert-Equal $changed.Command '"C:\A B.exe" "%1"'
-        $handle = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\Directory\shell\Edit")
+        $handle = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\Directory\shell\EditItem")
         try { Assert-Equal ($handle.GetValueNames() -contains 'PSWindowsContextMenuManager.Metadata') $false }
         finally { $handle.Dispose() }
+    }
+
+    It 'maps SelectionMode to the Shell MultiSelectModel and preserves it when copied' {
+        foreach ($entry in @{ Single='Single'; Batch='Player'; PerItem='Document' }.GetEnumerator()) {
+            $item = New-WcmItem -Target File -Key "Mode_$($entry.Key)" -Name $entry.Key -Command 'tool.exe "%1"' -SelectionMode $entry.Key
+            Assert-Equal $item.SelectionMode $entry.Key
+            $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\*\shell\Mode_$($entry.Key)")
+            try { Assert-Equal $key.GetValue('MultiSelectModel') $entry.Value }
+            finally { $key.Dispose() }
+            $copy = Copy-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath $item.KeyPath -DestinationKeyPath "Copy_$($entry.Key)"
+            Assert-Equal $copy.SelectionMode $entry.Key
+        }
+        $changed = Set-WcmItemProperty -Target File -Scope CurrentUser -LiteralKeyPath Mode_Batch -SelectionMode PerItem
+        Assert-Equal $changed.SelectionMode 'PerItem'
+        $changed = $changed | Set-WcmItemProperty -SelectionMode ''
+        Assert-Equal $changed.SelectionMode $null
+        Assert-Fails { Set-WcmItemProperty -Target File -Scope CurrentUser -LiteralKeyPath Mode_Single -SelectionMode Unsupported } 'ValidateSet'
+        $group = New-WcmItem -Target File -Type Group -Key ModeGroup -Name Group
+        Assert-Fails { $group | Set-WcmItemProperty -SelectionMode Batch } 'only to command'
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\*\shell\Mode_Single")
+        try { Assert-Equal ($key.GetValueNames() -contains 'MultiSelectModel') $true }
+        finally { $key.Dispose() }
+    }
+
+    It 'builds AppliesTo AQS conditions, updates and clears them, and keeps only supported shapes readable' {
+        $condition = New-WcmCondition -AllOf {
+            New-WcmCondition -Property FileExtension -Equal '.png'
+            New-WcmCondition -Property Size -GreaterThan 1MB
+        }
+        $either = New-WcmCondition -AnyOf {
+            New-WcmCondition -Property FileName -StartsWith 'sample'
+            New-WcmCondition -Property FileName -EndsWith '.png'
+        }
+        Assert-Equal $either.PSTypeNames[0] 'Wcm.MenuCondition'
+        Assert-Equal $either.Kind 'Group'
+        $item = New-WcmItem -Target File -Key Conditional -Name Conditional -Command 'tool.exe "%1"' -AppliesTo $condition
+        Assert-Equal $item.AppliesTo '(System.FileExtension:=".png" AND System.Size:>1048576)'
+        $changed = $item | Set-WcmItemProperty -AppliesTo $either
+        Assert-Equal $changed.AppliesTo '(System.FileName:~<"sample" OR System.FileName:~>".png")'
+        $changed = $changed | Set-WcmItemProperty -AppliesTo (New-WcmCondition -Property FileName -Contains 'sample image')
+        Assert-Equal $changed.AppliesTo 'System.FileName:~="sample image"'
+        $changed = $changed | Set-WcmItemProperty -AppliesTo (New-WcmCondition -Property FileExtension -NotEqual '.tmp')
+        Assert-Equal $changed.AppliesTo 'System.FileExtension:<>".tmp"'
+        $changed = $changed | Set-WcmItemProperty -AppliesTo (New-WcmCondition -Property FileName -Equal 'a "quoted" name.png')
+        Assert-Equal $changed.AppliesTo 'System.FileName:="a ""quoted"" name.png"'
+        $date = [datetime]::SpecifyKind([datetime]'2026-01-02T03:04:05', [DateTimeKind]::Utc)
+        $changed = $changed | Set-WcmItemProperty -AppliesTo (New-WcmCondition -Property DateModified -GreaterThan $date)
+        Assert-Equal $changed.AppliesTo 'System.DateModified:>2026-01-02T03:04:05Z'
+        $dateWithOffset = [DateTimeOffset]::new([datetime]'2026-01-02T03:04:05', [TimeSpan]::FromHours(2))
+        $changed = $changed | Set-WcmItemProperty -AppliesTo (New-WcmCondition -Property DateCreated -LessThanOrEqual $dateWithOffset)
+        Assert-Equal $changed.AppliesTo 'System.DateCreated:<=2026-01-02T03:04:05+02:00'
+        $changed = $changed | Set-WcmItemProperty -AppliesTo $null
+        Assert-Equal $changed.AppliesTo $null
+        $raw = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\*\shell\Conditional")
+        try { Assert-Equal ($raw.GetValueNames() -contains 'AppliesTo') $false } finally { $raw.Dispose() }
+
+        Assert-Fails { New-WcmItem -Target File -Key BadCondition -Name X -Command x -AppliesTo 'System.FileExtension=".png"' } 'New-WcmCondition'
+        $nullCharacter = "a$([char]0)b"
+        $invalid = New-WcmCondition -Property FileExtension -Equal $nullCharacter
+        Assert-Fails { Set-WcmItemProperty -Target File -LiteralKeyPath Conditional -AppliesTo $invalid } 'null characters'
+        Assert-Fails { New-WcmCondition -AllOf { 'not a condition' } } 'must emit'
+        Assert-Fails { New-WcmCondition -AllOf { } } 'must emit'
+        Assert-Fails { Set-WcmItemProperty -Target File -LiteralKeyPath Conditional -AppliesTo (New-WcmCondition -Property Size -Contains 10) } 'integer value and a numeric comparison'
+        Assert-Fails { Set-WcmItemProperty -Target File -LiteralKeyPath Conditional -AppliesTo (New-WcmCondition -Property FileExtension -Equal 10) } 'require a string value'
+        Assert-Fails { Set-WcmItemProperty -Target File -LiteralKeyPath Conditional -AppliesTo (New-WcmCondition -Property DateCreated -Equal '2026-01-01') } 'require a DateTime'
+
+        $group = New-WcmItem -Target File -Type Group -Key ConditionalGroup -Name Group -AppliesTo (New-WcmCondition -Property ItemName -StartsWith 'A')
+        Assert-Equal $group.AppliesTo 'System.ItemName:~<"A"'
+        Assert-Fails { $group | Set-WcmItemProperty -ShowUacShield } 'only to command'
+        Set-FixtureValue 'CurrentUser\*\shell\ConditionalGroup' AppliesTo 'AQS' ExpandString
+        Assert-Equal (Test-WcmKeyPath -Target File -Scope CurrentUser -LiteralKeyPath ConditionalGroup) $false
+    }
+
+    It 'writes the UAC shield marker without changing execution behavior and rejects reserved verbs' {
+        $item = New-WcmItem -Target File -Key Shielded -Name Shielded -Command 'tool.exe "%1"' -ShowUacShield
+        Assert-Equal $item.ShowUacShield $true
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\*\shell\Shielded")
+        try {
+            Assert-Equal $key.GetValueKind('HasLUAShield').ToString() 'String'
+            Assert-Equal $key.GetValue('HasLUAShield') ''
+        } finally { $key.Dispose() }
+        $cleared = $item | Set-WcmItemProperty -ShowUacShield:$false
+        Assert-Equal $cleared.ShowUacShield $false
+        Assert-Fails { New-WcmItem -Target File -Key Open -Name X -Command x } 'reserved Shell verb'
+        Assert-Fails { New-WcmItem -Target File -Key eDiT -Name X -Command x } 'reserved Shell verb'
+        Assert-Fails { New-WcmItem -Target File -Key command -Name X -Command x } 'reserved Shell verb'
+        $allowed = New-WcmItem -Target File -Key EditCustom -Name 'Edit custom' -Command x
+        Assert-Equal $allowed.Type 'Command'
+        Set-FixtureValue 'CurrentUser\*\shell\BadShield' '' 'Bad shield'
+        Set-FixtureValue 'CurrentUser\*\shell\BadShield\command' '' 'example'
+        Set-FixtureValue 'CurrentUser\*\shell\BadShield' HasLUAShield 'unexpected data'
+        Assert-Equal (Test-WcmKeyPath -Target File -Scope CurrentUser -LiteralKeyPath BadShield) $false
     }
 
     It 'refuses duplicate keys, invalid paths, wrong parents and incompatible fields atomically' {

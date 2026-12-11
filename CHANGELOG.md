@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here.
 
+## [0.2.0] - 2026-12-11
+
+### Added
+
+- Typed `AppliesTo` conditions with property comparisons and `AllOf`/`AnyOf` composition.
+- `SelectionMode` on command items, with public values `Single`, `Batch`, and `PerItem` mapped to the Shell's `MultiSelectModel` registry value.
+- `ShowUacShield` for the Shell's visual shield indicator, plus validation against reserved Shell verb names.
+- Public API and platform research guides, including examples for all exported commands and the `AppliesTo` DSL.
+
+### Changed
+
+- `Wcm.MenuItem` snapshots expose `SelectionMode`, `AppliesTo`, and `ShowUacShield` for supported items.
+- `AppliesTo` strings are built from validated condition objects and converted to canonical Shell AQS.
+
+### Compatibility
+
+- Existing commands and parameters remain available. Creating new items with canonical or structural Shell verb names is now rejected; choose a custom key instead.
+- `ShowUacShield` displays an indicator only. It does not elevate the command.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

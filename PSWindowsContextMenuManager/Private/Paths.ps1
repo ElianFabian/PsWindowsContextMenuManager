@@ -1,3 +1,11 @@
+<#
+.SYNOPSIS
+Validates and normalizes a caller-supplied logical menu path.
+.PARAMETER Path
+Path containing literal key segments separated by slash or backslash.
+.OUTPUTS
+Normalized backslash-separated path.
+#>
 function ConvertTo-WcmLogicalPath {
     param([string] $Path)
     $segments = $Path.Replace('/', '\').Split('\')
@@ -10,14 +18,28 @@ function ConvertTo-WcmLogicalPath {
     $segments -join '\'
 }
 
+<#
+.SYNOPSIS
+Opens Registry Editor at a registry path using RegJump.
+.PARAMETER Path
+Validated physical registry path without the PowerShell Registry provider prefix.
+#>
 function Open-WcmRegistryEditor {
     param([string] $Path)
     $helper = Get-Command regjump.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-    if (!$helper) { throw 'Install Sysinternals RegJump and place regjump.exe on PATH to use Registry Editor navigation.' }
+    if (-not $helper) { throw 'Install Sysinternals RegJump and place regjump.exe on PATH to use Registry Editor navigation.' }
     & $helper.Source $Path | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "RegJump exited with code $LASTEXITCODE." }
 }
 
+<#
+.SYNOPSIS
+Returns the parent logical path for an item path.
+.PARAMETER Path
+Logical item path.
+.OUTPUTS
+Parent path, or an empty string for a root item.
+#>
 function Get-WcmParentPath {
     param([string] $Path)
     $index = $Path.LastIndexOf('\')
@@ -25,9 +47,23 @@ function Get-WcmParentPath {
     $Path.Substring(0, $index)
 }
 
+<#
+.SYNOPSIS
+Resolves a logical target, scope, and key path to a registry store location.
+.PARAMETER Target
+Explorer target such as File or Desktop.
+.PARAMETER Scope
+Registry scope to use.
+.PARAMETER KeyPath
+Logical path beneath the target.
+.PARAMETER Transaction
+Optional transaction shared with a mutation.
+.OUTPUTS
+Resolved target, path, registry path, and store.
+#>
 function New-WcmLocation {
     param([string] $Target, [string] $Scope, [string] $KeyPath, $Transaction)
-    if (!$script:classes.ContainsKey($Target) -or !$script:stores.ContainsKey($Scope)) {
+    if (-not $script:classes.ContainsKey($Target) -or -not $script:stores.ContainsKey($Scope)) {
         throw "Unknown menu target '$Target' or scope '$Scope'."
     }
     $store = $script:stores[$Scope]
@@ -49,14 +85,34 @@ function New-WcmLocation {
     }
 }
 
+<#
+.SYNOPSIS
+Appends one key segment to a validated logical parent path.
+.PARAMETER Parent
+Logical parent path, or empty for a root item.
+.PARAMETER Key
+Single child key segment.
+.OUTPUTS
+Joined logical path.
+#>
 function Join-WcmLogicalPath {
     param([string] $Parent, [string] $Key)
-    if (!$Key -or $Key -match '[/\\]') { throw "Expected a single key segment: '$Key'." }
+    if (-not $Key -or $Key -match '[/\\]') { throw "Expected a single key segment: '$Key'." }
     $keySegment = ConvertTo-WcmLogicalPath $Key
     if ($Parent) { return "$(ConvertTo-WcmLogicalPath $Parent)\$keySegment" }
     $keySegment
 }
 
+<#
+.SYNOPSIS
+Resolves path or pipeline-object input to a physical mutation location.
+.PARAMETER Parameters
+Bound public command parameters.
+.PARAMETER Transaction
+Transaction used to disambiguate effective-view snapshots.
+.OUTPUTS
+Resolved physical location for the item being changed.
+#>
 function Resolve-WcmSource {
     param($Parameters, $Transaction)
     $item = $Parameters['InputObject']
@@ -66,20 +122,23 @@ function Resolve-WcmSource {
     if ($null -ne $item) {
         $target = $item.Target
         $path = $item.KeyPath
-        if (!$path -or !$script:stores.ContainsKey([string]$item.Scope)) { throw 'Invalid item snapshot.' }
-        if ($item.Scope -eq 'Effective' -and !$scope) {
+        if (-not $path -or -not $script:stores.ContainsKey([string]$item.Scope)) { throw 'Invalid item snapshot.' }
+        if ($item.Scope -eq 'Effective' -and -not $scope) {
             $machine = New-WcmLocation $target LocalMachine $path $Transaction
             if ($null -ne $machine.Store.Read($machine.Path)) {
                 throw "Select a physical -Scope to change '$path' from the effective view."
             }
             $scope = 'CurrentUser'
-        } elseif ($item.Scope -ne 'Effective') {
+        }
+        elseif ($item.Scope -ne 'Effective') {
             if ($scope -and $scope -ne $item.Scope) { throw 'The requested scope conflicts with the item snapshot.' }
             $scope = $item.Scope
         }
     }
-    if (!$path) { throw 'An existing menu item path is required.' }
-    if (!$scope) { $scope = 'CurrentUser' }
+    if (-not $path) {
+        throw 'An existing menu item path is required.'
+    }
+    if (-not $scope) { $scope = 'CurrentUser' }
     if ($scope -notin 'CurrentUser','LocalMachine') { throw 'Choose a physical registry scope for a mutation.' }
     New-WcmLocation $target $scope $path $Transaction
 }

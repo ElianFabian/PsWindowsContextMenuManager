@@ -8,21 +8,50 @@ function New-WcmItem {
     [CmdletBinding(SupportsShouldProcess)]
     [OutputType('Wcm.MenuItem')]
     param (
-        [Parameter(Mandatory)][ValidateSet('File','Directory','Desktop','Drive')][string] $Target,
-        [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string] $Key,
-        [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string] $Name,
-        [ValidateSet('Command','Group')][string] $Type = 'Command',
-        [ValidateSet('CurrentUser','LocalMachine')][string] $Scope = 'CurrentUser',
+        [Parameter(Mandatory)]
+        [ValidateSet('File', 'Directory', 'Desktop', 'Drive')]
+        [string] $Target,
+
+        [Parameter(Mandatory)]
+        [ValidateNotNullOrEmpty()]
+        [string] $Key,
+
+        [Parameter(Mandatory)]
+        [ValidateNotNullOrEmpty()]
+        [string] $Name,
+
+        [ValidateSet('Command', 'Group')]
+        [string] $Type = 'Command',
+
+        [ValidateSet('CurrentUser', 'LocalMachine')]
+        [string] $Scope = 'CurrentUser',
+
         [ArgumentCompleter([WcmMenuPathCompleter])]
-        [ValidateNotNullOrEmpty()][string] $ParentLiteralKeyPath,
+        [ValidateNotNullOrEmpty()]
+        [string] $ParentLiteralKeyPath,
+
         [string] $Command,
         [string] $IconPath,
         [switch] $Extended,
-        [ValidateSet('Top','Bottom')][string] $Position,
-        [ValidateNotNull()][System.Collections.IDictionary] $Metadata
+
+        [ValidateSet('Top', 'Bottom')]
+        [string] $Position,
+
+        [ValidateSet('Single', 'Batch', 'PerItem')]
+        [string] $SelectionMode,
+
+        [psobject] $AppliesTo,
+        [switch] $ShowUacShield,
+
+        [ValidateNotNull()]
+        [System.Collections.IDictionary] $Metadata
     )
     process {
-        try { Invoke-WcmChange 'New' $PSBoundParameters $PSCmdlet }
-        catch { $PSCmdlet.WriteError($_) }
+        try {
+            Invoke-WcmChange 'New' $PSBoundParameters $PSCmdlet
+        }
+        catch {
+            $PSCmdlet.WriteError($_)
+        }
     }
 }

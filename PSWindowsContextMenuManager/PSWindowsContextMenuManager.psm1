@@ -22,14 +22,14 @@ $script:metadataName = 'PSWindowsContextMenuManager.Metadata'
 if ($PSVersionTable.PSEdition -eq 'Desktop') {
     Add-Type -AssemblyName System.Runtime.Serialization -ErrorAction Stop
 }
-if (!('Wcm.Storage.RegistryStore' -as [type])) {
+if (-not ('Wcm.Storage.RegistryStore' -as [type])) {
     Add-Type -Path "$PSScriptRoot/Private/RegistryStore.cs" -ErrorAction Stop
 }
 $manifest = Import-PowerShellDataFile -LiteralPath "$PSScriptRoot/PSWindowsContextMenuManager.psd1"
 $previousPreference = $ErrorActionPreference
 try {
     $ErrorActionPreference = 'Stop'
-    foreach ($helper in 'Paths','Items','Mutations') {
+    foreach ($helper in 'Paths','Conditions','Items','Mutations') {
         . "$PSScriptRoot/Private/$helper.ps1"
     }
     foreach ($name in $manifest.FunctionsToExport) {
@@ -39,5 +39,8 @@ try {
         if ($loaded.ScriptBlock.File -ne [IO.Path]::GetFullPath($file)) { throw "Missing public function in '$file'." }
     }
     . "$PSScriptRoot/ArgumentCompleter.ps1"
-} finally { $ErrorActionPreference = $previousPreference }
+}
+finally {
+    $ErrorActionPreference = $previousPreference
+}
 Export-ModuleMember -Function $manifest.FunctionsToExport

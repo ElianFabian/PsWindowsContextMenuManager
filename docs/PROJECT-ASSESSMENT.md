@@ -1,10 +1,12 @@
 # PSWindowsContextMenuManager project assessment
 
+> Historical baseline assessment from 10 December 2026. Its findings describe the pre-0.1.0 code and were addressed by the 0.1.0 release and later work. It is retained as project history, not as the current implementation status. See the [Usage Guide](USAGE-GUIDE.md) and [0.2.0 release notes](RELEASE_NOTES_0.2.0.md) for the current API.
+
 Reviewed on 10 December 2026 against commit `bbd8be9423301edd07e43c6072e625693fe48788`. The checkout and the configured GitHub remote both pointed to that commit on `main`. The remote advertised one branch and no tags.
 
 **Implementation update.** The working tree now implements the 13-command contract below. The findings and source links referring to the audited commit describe the baseline. For installation, registry transaction behavior and executable tests, see the [README](../README.md) and [test suite](../tests/Menu.Tests.ps1).
 
-**Release assessment.** The module can inspect a subset of real Explorer registrations in PowerShell 7. Its central workflow breaks at creation. Import drops public commands, three exported commands do nothing, copy rejects ordinary items, and removal can recursively delete entries that enumeration failed to show. Repairing the existing lifecycle is the shortest route to a usable release. The [completion plan](COMPLETION-PLAN.md) gives the implementation order and acceptance checks.
+**Release assessment at the time of this audit.** The module could inspect a subset of real Explorer registrations in PowerShell 7. Its central workflow broke at creation. Import dropped public commands, three exported commands did nothing, copy rejected ordinary items, and removal could recursively delete entries that enumeration failed to show. The [completion plan](COMPLETION-PLAN.md) records the implementation order and acceptance checks used to address that baseline.
 
 ## What the module manages
 
