@@ -1,4 +1,4 @@
-# PSWindowsContextMenuManager
+# PsWindowsContextMenuManager
 
 Create and manage classic Windows Explorer context menu commands and local cascading groups from PowerShell. A menu item has a logical key path, an Explorer target, a physical or effective registry scope, and optional metadata. The module recognizes existing entries written in the same format.
 
