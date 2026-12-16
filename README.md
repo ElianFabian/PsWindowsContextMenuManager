@@ -81,3 +81,7 @@ The classifier checks the verb and its implementation keys before editing. A sup
 Run `.\tests\Invoke-Tests.ps1` from Windows PowerShell 5.1 and from PowerShell 7. The runner imports an extracted module ZIP and uses Pester. It can also load a specific Pester installation with `-PesterManifest`.
 
 Each integration case redirects all three scopes to a unique `HKCU\Software\Wcm.Tests.<guid>` fixture outside Explorer's classes. The suite verifies the fixture owner and an adjacent sentinel before cleanup. It exercises rollback after partial writes, concurrent creation, ambiguous scopes, unknown descendants and raw registry value types. Navigation uses a test double so the suite can run unattended.
+
+## Windows .NET backend
+
+The `Wcm.Windows` project contains the Windows registry transaction and storage layer shared by the module and the planned CLI. PowerShell 5.1 loads its `net452` build; PowerShell 7 loads its `netstandard2.0` build. The module's cmdlets remain the PowerShell-facing API and preserve their current pipeline and `ShouldProcess` behavior. See [Windows backend development](docs/WINDOWS-BACKEND.md) for the build and packaging flow.

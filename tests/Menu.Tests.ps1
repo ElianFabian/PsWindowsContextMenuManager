@@ -94,6 +94,16 @@ Describe 'Wcm public API' {
         }
     }
 
+    It 'loads the packaged Windows backend assembly when one is present' {
+        $framework = if ($PSVersionTable.PSEdition -eq 'Desktop') { 'net452' } else { 'netstandard2.0' }
+        $expectedAssembly = Join-Path $module.ModuleBase "lib/$framework/Wcm.Windows.dll"
+        if (Test-Path -LiteralPath $expectedAssembly -PathType Leaf) {
+            $actualAssembly = [IO.Path]::GetFullPath([Wcm.Windows.RegistryStore].Assembly.Location)
+            Assert-Equal $actualAssembly ([IO.Path]::GetFullPath($expectedAssembly))
+        }
+        Assert-Equal ([Wcm.Windows.RegistryStore].FullName) 'Wcm.Windows.RegistryStore'
+    }
+
     It 'walks supported groups with batch, pipeline, depth and literal paths' {
         $group = New-WcmItem -Target File -Type Group -Key Tools -Name 'My tools' -Extended -Position Top
         $leaf = New-WcmItem -Target File -ParentLiteralKeyPath Tools -Key 'A [1]' -Name Leaf -Command 'tool "%1"'

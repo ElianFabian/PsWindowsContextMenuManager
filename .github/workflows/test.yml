@@ -7,6 +7,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Require the .NET SDK for compiled backend tests
+        shell: pwsh
+        run: |
+          $sdks = @(dotnet --list-sdks)
+          if (!$sdks.Count) { throw 'A .NET SDK is required to build the Wcm.Windows target assemblies.' }
       - name: Fetch Pester for both hosts
         shell: pwsh
         run: Save-Module -Name Pester -RequiredVersion 5.7.1 -Repository PSGallery -Path $env:RUNNER_TEMP -Force

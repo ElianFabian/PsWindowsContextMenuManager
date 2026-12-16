@@ -308,7 +308,7 @@ function Invoke-WcmChange {
         $Options,
         $Caller
     )
-    $tx = [Wcm.Storage.RegistryTransaction]::new()
+    $tx = [Wcm.Windows.RegistryTransaction]::new()
     try {
         $resultLocation = $null
         if ($Action -eq 'New') {

@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 
-namespace Wcm.Storage {
+namespace Wcm.Windows {
     public sealed class RegistryTransaction : IDisposable {
         internal readonly SafeFileHandle Handle;
         public RegistryTransaction() {
@@ -20,20 +20,20 @@ namespace Wcm.Storage {
         public void Dispose() { Handle.Dispose(); }
     }
 
-    public sealed class StoredValue {
-        public readonly RegistryValueKind Kind;
-        public readonly object Data;
-        internal StoredValue(RegistryValueKind kind, object data) { Kind = kind; Data = data; }
+    public sealed class RegistryValueData {
+        public RegistryValueKind Kind { get; private set; }
+        public object Data { get; private set; }
+        internal RegistryValueData(RegistryValueKind kind, object data) { Kind = kind; Data = data; }
     }
 
-    public sealed class KeyData {
-        public readonly Dictionary<string, StoredValue> Values =
-            new Dictionary<string, StoredValue>(StringComparer.OrdinalIgnoreCase);
-        public readonly string[] Children;
-        internal KeyData(RegistryKey key) {
+    public sealed class RegistryKeyData {
+        public Dictionary<string, RegistryValueData> Values { get; private set; }
+        public string[] Children { get; private set; }
+        internal RegistryKeyData(RegistryKey key) {
+            Values = new Dictionary<string, RegistryValueData>(StringComparer.OrdinalIgnoreCase);
             Children = key.GetSubKeyNames();
             foreach (string name in key.GetValueNames()) {
-                Values.Add(name, new StoredValue(key.GetValueKind(name),
+                Values.Add(name, new RegistryValueData(key.GetValueKind(name),
                     key.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames)));
             }
         }
@@ -137,9 +137,9 @@ namespace Wcm.Storage {
             }
         }
 
-        public KeyData Read(string path) {
+        public RegistryKeyData Read(string path) {
             using (RegistryKey key = OpenKey(path, false, false, false))
-                return key == null ? null : new KeyData(key);
+                return key == null ? null : new RegistryKeyData(key);
         }
         public void Create(string path, bool exclusive) {
             using (OpenKey(path, true, true, exclusive)) { }

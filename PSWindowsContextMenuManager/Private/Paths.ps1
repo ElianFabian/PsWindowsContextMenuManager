@@ -104,7 +104,7 @@ function New-WcmLocation {
         KeyPath = $KeyPath
         Path = $path
         RegistryPath = "Registry::$physical\$path"
-        Store = [Wcm.Storage.RegistryStore]::new($store.Hive, $store.Anchor, $Transaction)
+        Store = [Wcm.Windows.RegistryStore]::new($store.Hive, $store.Anchor, $Transaction)
     }
 }
 

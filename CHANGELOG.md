@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Started extracting the Windows transactional registry backend into the `Wcm.Windows` .NET assembly. The PowerShell module loads the compiled backend from packages and uses the same source as a development fallback.
+
 ## [0.3.0] - 2026-12-16
 
 ### Added

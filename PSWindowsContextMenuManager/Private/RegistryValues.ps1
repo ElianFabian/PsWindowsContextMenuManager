@@ -224,7 +224,7 @@ function Invoke-WcmItemRegistryValueChange {
         $Parameters,
         $Caller
     )
-    $transaction = [Wcm.Storage.RegistryTransaction]::new()
+    $transaction = [Wcm.Windows.RegistryTransaction]::new()
     try {
         $location = Resolve-WcmSource $Parameters $transaction
         $shape = Get-WcmRequiredShape $location

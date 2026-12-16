@@ -22,8 +22,22 @@ $script:metadataName = 'PSWindowsContextMenuManager.Metadata'
 if ($PSVersionTable.PSEdition -eq 'Desktop') {
     Add-Type -AssemblyName System.Runtime.Serialization -ErrorAction Stop
 }
-if (-not ('Wcm.Storage.RegistryStore' -as [type])) {
-    Add-Type -Path "$PSScriptRoot/Private/RegistryStore.cs" -ErrorAction Stop
+if (-not ('Wcm.Windows.RegistryStore' -as [type])) {
+    $backendTarget = if ($PSVersionTable.PSEdition -eq 'Desktop') { 'net452' } else { 'netstandard2.0' }
+    $backendAssembly = Join-Path $PSScriptRoot "lib/$backendTarget/Wcm.Windows.dll"
+    if (Test-Path -LiteralPath $backendAssembly -PathType Leaf) {
+        Add-Type -Path $backendAssembly -ErrorAction Stop
+    }
+    else {
+        $backendSource = Join-Path $PSScriptRoot '../Wcm.Windows/RegistryStore.cs'
+        if (-not (Test-Path -LiteralPath $backendSource -PathType Leaf)) {
+            $backendSource = Join-Path $PSScriptRoot 'Private/RegistryStore.cs'
+        }
+        if (-not (Test-Path -LiteralPath $backendSource -PathType Leaf)) {
+            throw "The Wcm.Windows backend is missing. Build the Windows backend or install a packaged module."
+        }
+        Add-Type -Path $backendSource -ErrorAction Stop
+    }
 }
 $manifest = Import-PowerShellDataFile -LiteralPath "$PSScriptRoot/PSWindowsContextMenuManager.psd1"
 $previousPreference = $ErrorActionPreference
