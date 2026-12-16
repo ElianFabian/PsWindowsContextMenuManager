@@ -11,7 +11,7 @@ Import-Module .\PSWindowsContextMenuManager\PSWindowsContextMenuManager.psd1
 Get-Command -Module PSWindowsContextMenuManager
 ```
 
-For installation by name, copy the inner `PSWindowsContextMenuManager` directory to a directory on `$env:PSModulePath`. Removing the module files leaves existing Explorer registrations in place.
+For installation by name, copy the inner `PsWindowsContextMenuManager` directory to a directory on `$env:PSModulePath`. Removing the module files leaves existing Explorer registrations in place.
 
 ## Create and edit a menu
 
