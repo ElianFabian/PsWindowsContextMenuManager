@@ -265,6 +265,27 @@ $item = $item | Set-WcmItemProperty `
     -RemoveMetadataKey Project
 ```
 
+## Read and manage additional registry values
+
+`Get-WcmItemRegistryValue` reads named values stored on a supported item's root key, excluding properties managed by the regular item API. `Set-WcmItemRegistryValue` creates or replaces one value, and `Remove-WcmItemRegistryValue` removes one. These commands do not create subkeys; menu structure remains managed by `New-WcmItem`, `Copy-WcmItem`, `Move-WcmItem`, and `Remove-WcmItem`.
+
+```powershell
+$item = Get-WcmItem -Target File -Scope CurrentUser -LiteralKeyPath 'ImageTools\OptimizePng'
+
+$item | Set-WcmItemRegistryValue -Name NoWorkingDirectory -Kind String -Value ''
+$item | Set-WcmItemRegistryValue -Name CommandFlags -Kind DWord -Value ([uint32] 0x20)
+
+$item | Get-WcmItemRegistryValue
+$item | Get-WcmItemRegistryValue -Name CommandFlags
+$item | Remove-WcmItemRegistryValue -Name NoWorkingDirectory -WhatIf
+```
+
+The supported `-Kind` values are `String`, `ExpandString`, `DWord`, `QWord`, `MultiString`, and `Binary`. Their data must be a string, string array, 32-bit integer, 64-bit integer, or byte array as appropriate. `Get-WcmItemRegistryValue` returns `Wcm.ItemRegistryValue` objects with `Target`, `Type`, `Scope`, `KeyPath`, `RegistryPath`, `Name`, `Kind`, and `Value`. Without `-Name`, it lists every additional value. `Set` creates a missing value or replaces an existing one; both write commands support `-WhatIf` and `-Confirm`.
+
+The cmdlets reject names already handled by item properties, including the default display name, `Icon`, `MUIVerb`, `Extended`, `Position`, `AppliesTo`, `SubCommands`, `MultiSelectModel`, `HasLUAShield`, and the module's private metadata value. Values that hide a verb from the menu (`ProgrammaticAccessOnly`, `LegacyDisable`) and alternate handler layouts such as `ExplorerCommandHandler` and `ExtendedSubCommandsKey` remain unsupported. Other named values are retained during item copy and move, and remain visible to the item reader. Windows only acts on names and data types it recognizes; storing an arbitrary value does not make it a Shell feature.
+
+For the Shell's verb layout and special values, see Microsoft's [Creating Shortcut Menu Handlers](https://learn.microsoft.com/en-us/windows/win32/shell/context-menu-handlers). The six value kinds map to the .NET [`RegistryValueKind`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.win32.registryvaluekind) types.
+
 Clear a property with its documented empty form: `-IconPath ''`, `-Position ''`, `-SelectionMode ''`, `-AppliesTo $null`, or `-ShowUacShield:$false`. Clear the Shift marker with `-Extended:$false`.
 
 ## Copy, move, and remove

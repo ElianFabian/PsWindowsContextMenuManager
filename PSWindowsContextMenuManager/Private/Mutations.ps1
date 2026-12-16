@@ -276,7 +276,7 @@ function Assert-WcmTreeSnapshot {
         foreach ($entry in $expected.Values.GetEnumerator()) {
             $copied = $actual.Values[$entry.Key]
             if (-not $copied -or $copied.Kind -ne $entry.Value.Kind -or
-                -not [string]::Equals($copied.Data, $entry.Value.Data, [StringComparison]::Ordinal)) {
+                -not (Test-WcmRegistryValueDataEqual $copied.Data $entry.Value.Data)) {
                 throw "Menu tree verification failed for '$($entry.Key)' at '$path'."
             }
         }

@@ -1,6 +1,6 @@
 # Step-by-step completion plan
 
-> Historical plan written before release 0.1.0. The original 13-command implementation described here shipped in 0.1.0; the current public API also includes `New-WcmCondition` and subsequent 0.2.0 additions. Use the [Usage Guide](USAGE-GUIDE.md) and [0.2.0 release notes](RELEASE_NOTES_0.2.0.md) for the current API.
+> Historical plan written before release 0.1.0. The original 13-command implementation described here shipped in 0.1.0; the current public API also includes `New-WcmCondition` and subsequent additions. Use the [Usage Guide](USAGE-GUIDE.md) and [Changelog](../CHANGELOG.md) for the current API and version history.
 
 **Implementation update at the time of this plan.** The working tree implemented the 13 public commands, argument completion, persisted metadata and per-item transacted writes. The [package tests](../tests/Invoke-Tests.ps1) exercise the extracted module against isolated registry fixtures in Windows PowerShell 5.1 and PowerShell 7. Interactive Explorer validation and release publication were separate steps.
 

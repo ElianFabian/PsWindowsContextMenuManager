@@ -29,7 +29,7 @@ $manifest = Import-PowerShellDataFile -LiteralPath "$PSScriptRoot/PSWindowsConte
 $previousPreference = $ErrorActionPreference
 try {
     $ErrorActionPreference = 'Stop'
-    foreach ($helper in 'Paths','Conditions','Items','Mutations') {
+    foreach ($helper in 'Paths','Conditions','Items','RegistryValues','Mutations') {
         . "$PSScriptRoot/Private/$helper.ps1"
     }
     foreach ($name in $manifest.FunctionsToExport) {

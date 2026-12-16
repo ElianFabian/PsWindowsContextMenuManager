@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here.
 
+## [0.3.0] - 2026-12-16
+
+### Added
+
+- `Get-WcmItemRegistryValue`, `Set-WcmItemRegistryValue`, and `Remove-WcmItemRegistryValue` for additional typed registry values on supported context-menu items.
+- Support for `String`, `ExpandString`, `DWord`, `QWord`, `MultiString`, and `Binary` registry value kinds, preserving them across item copies and moves.
+
+### Compatibility
+
+- The new registry value commands operate only on additional values of supported menu items. Existing item properties such as `Name`, `IconPath`, `AppliesTo`, and `SelectionMode` remain managed by the item API.
+- The module continues to support Windows PowerShell 5.1 and PowerShell 7.
+
 ## [0.2.1] - 2026-12-11
 
 ### Changed

@@ -63,8 +63,18 @@ function Get-WcmShape {
         default   { return }
     }
     if ($type -eq 'Command') { $allowed += 'MultiSelectModel','HasLUAShield' }
+    $reserved = Get-WcmReservedRegistryValueNames
+    $additionalValues = @{}
     foreach ($entry in $values.GetEnumerator()) {
-        if ($entry.Key -notin $allowed -or $entry.Value.Kind -notin 'String','ExpandString') { return }
+        if ($entry.Key -in $reserved) {
+            if ($entry.Key -notin $allowed -or $entry.Value.Kind -notin 'String','ExpandString') { return }
+        }
+        elseif ($entry.Value.Kind -notin 'String','ExpandString','Binary','DWord','QWord','MultiString') {
+            return
+        }
+        else {
+            $additionalValues[$entry.Key] = $entry.Value
+        }
     }
     if ($values.ContainsKey('AppliesTo') -and $values['AppliesTo'].Kind -ne 'String') { return }
     if ($values.ContainsKey('HasLUAShield') -and
@@ -96,6 +106,7 @@ function Get-WcmShape {
         Node     = $node
         Body     = $body
         Metadata = $metadata
+        AdditionalValues = $additionalValues
     }
 }
 

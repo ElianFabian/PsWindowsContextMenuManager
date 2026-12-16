@@ -59,13 +59,14 @@ Read commands default to `Effective`, the merged `HKEY_CLASSES_ROOT` view. Mutat
 | --- | --- |
 | `Get-WcmItem`, `Get-WcmChildItem` | Read snapshots or enumerate supported children. `-Depth 0` lists direct children. `-Recurse` visits descendants. |
 | `New-WcmItem`, `Set-WcmItemProperty` | Create or update an item. Use `-Target` for its Explorer context and `-Type Command` or `-Type Group` at creation. Commands support `-SelectionMode Single`, `Batch`, or `PerItem`, `-ShowUacShield`, and an `AppliesTo` condition built with `New-WcmCondition`. |
+| `Get-WcmItemRegistryValue`, `Set-WcmItemRegistryValue`, `Remove-WcmItemRegistryValue` | Read, create/update, or remove additional typed registry values on a supported item. Built-in properties remain managed by `Get-WcmItem` and `Set-WcmItemProperty`. |
 | `Copy-WcmItem`, `Move-WcmItem` | Copy, move or rename a supported subtree. The destination inherits the source's target and physical scope. Supply `-DestinationTarget` or `-DestinationScope` to override either. |
 | `Remove-WcmItem` | Remove a supported item. Populated groups require `-Recurse`. |
 | `Test-WcmKeyPath`, `Test-WcmCommandItem`, `Test-WcmGroupItem` | Return one Boolean per path. Access errors are reported separately. |
 | `Split-WcmKeyPath`, `ConvertTo-WcmRegistryPath` | Split a literal logical path or resolve a supported path to its registry location. |
 | `Invoke-WcmItem` | Open a separate Registry Editor window at an item's key. It uses Regedit's per-user `LastKey` setting and does not require RegJump. |
 
-See the [Usage Guide](docs/USAGE-GUIDE.md) for examples covering every public command, nested menus, metadata, scope behavior, mutations, and the `AppliesTo` condition DSL.
+See the [Usage Guide](docs/USAGE-GUIDE.md) for examples covering every public command, nested menus, metadata, additional registry values, scope behavior, mutations, and the `AppliesTo` condition DSL.
 
 A command exposes `Command`, `SelectionMode`, `AppliesTo`, and `ShowUacShield`. `ShowUacShield` displays an indicator only; it does not elevate the command. Build a comparison with `New-WcmCondition -Property FileExtension -Equal '.png'`, then combine comparisons in `-AllOf` or `-AnyOf` script blocks. A group exposes `ChildCount` and has no selection mode. `Single` restricts the verb to one selected object, `Batch` maps to the Shell's `Player` model, and `PerItem` maps to `Document`. This controls Shell activation policy; it does not by itself make a script accept a batch of paths. Clear an explicit command selection mode with `Set-WcmItemProperty -SelectionMode ''`. On each item `IsExtended` describes its own Shift marker. A child of a Shift-only group can therefore have `IsExtended = $false`. Clear root flags with `-Extended:$false` or `-Position ''`. Clear an icon with `-IconPath ''`. Read all snapshot properties with `Select-Object *`.
 

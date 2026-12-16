@@ -9,7 +9,8 @@ Describe 'Wcm public API' {
         }
         $module = Import-Module $manifestPath -Force -PassThru -ErrorAction Stop
         $expectedExports = 'ConvertTo-WcmRegistryPath','Copy-WcmItem','Get-WcmChildItem','Get-WcmItem','Invoke-WcmItem',
-            'Move-WcmItem','New-WcmCondition','New-WcmItem','Remove-WcmItem','Set-WcmItemProperty','Split-WcmKeyPath',
+            'Get-WcmItemRegistryValue','Move-WcmItem','New-WcmCondition','New-WcmItem','Remove-WcmItem',
+            'Remove-WcmItemRegistryValue','Set-WcmItemRegistryValue','Set-WcmItemProperty','Split-WcmKeyPath',
             'Test-WcmCommandItem','Test-WcmGroupItem','Test-WcmKeyPath'
         function Assert-Equal($Actual, $Expected) {
             if (![object]::Equals($Actual, $Expected)) { throw "Expected [$Expected], got [$Actual]." }
@@ -260,6 +261,124 @@ Describe 'Wcm public API' {
         Assert-Equal ((Get-FixtureSnapshot) -join "\n") $saved
     }
 
+    It 'creates, reads, updates, copies, moves and removes all supported registry value kinds' {
+        $item = New-WcmItem -Target File -Key RegistryValues -Name RegistryValues -Command 'tool.exe "%1"'
+        $values = @(
+            @{ Name = 'ExtraString'; Kind = 'String'; Value = 'literal' }
+            @{ Name = 'ExtraExpandString'; Kind = 'ExpandString'; Value = '%SystemRoot%\System32' }
+            @{ Name = 'ExtraDWord'; Kind = 'DWord'; Value = [uint32] 4294967295 }
+            @{ Name = 'ExtraQWord'; Kind = 'QWord'; Value = [uint64] 18446744073709551615 }
+            @{ Name = 'ExtraMultiString'; Kind = 'MultiString'; Value = [string[]] @('one','two') }
+            @{ Name = 'ExtraBinary'; Kind = 'Binary'; Value = [byte[]] @(0,127,255) }
+        )
+        foreach ($entry in $values) {
+            $written = $item | Set-WcmItemRegistryValue -Name $entry.Name -Kind $entry.Kind -Value $entry.Value
+            Assert-Equal $written.Name $entry.Name
+            Assert-Equal $written.Kind $entry.Kind
+        }
+        $updated = $item | Set-WcmItemRegistryValue -Name ExtraString -Kind string -Value updated
+        Assert-Equal $updated.Value updated
+        Assert-Equal $updated.Kind String
+
+        $all = @($item | Get-WcmItemRegistryValue)
+        Assert-Equal $all.Count 6
+        Assert-Equal (($all.Name | Sort-Object) -join ',') (($values.Name | Sort-Object) -join ',')
+        foreach ($entry in $values) {
+            $read = Get-WcmItemRegistryValue -Target File -Scope CurrentUser -LiteralKeyPath RegistryValues -Name $entry.Name
+            Assert-Equal $read.PSObject.TypeNames[0] 'Wcm.ItemRegistryValue'
+            Assert-Equal $read.Target File
+            Assert-Equal $read.Type Command
+            Assert-Equal $read.Scope CurrentUser
+            Assert-Equal $read.KeyPath RegistryValues
+            Assert-Equal $read.Kind $entry.Kind
+            switch ($entry.Kind) {
+                'Binary' { Assert-Equal (($read.Value | ForEach-Object { [int] $_ }) -join ',') '0,127,255' }
+                'MultiString' { Assert-Equal ($read.Value -join ',') 'one,two' }
+                'DWord' { Assert-Equal ([uint64] $read.Value) ([uint64] 4294967295) }
+                'QWord' { Assert-Equal ([decimal] $read.Value) ([decimal] 18446744073709551615) }
+                default {
+                    $expectedValue = if ($entry.Name -eq 'ExtraString') { 'updated' } else { $entry.Value }
+                    Assert-Equal $read.Value $expectedValue
+                }
+            }
+        }
+
+        $renamed = $item | Set-WcmItemProperty -Name 'Still recognized'
+        Assert-Equal $renamed.Name 'Still recognized'
+        Assert-Equal (@($renamed | Get-WcmItemRegistryValue).Count) 6
+        $copy = $renamed | Copy-WcmItem -DestinationKeyPath RegistryValuesCopy
+        Assert-Equal (@($copy | Get-WcmItemRegistryValue).Count) 6
+        $moved = $copy | Move-WcmItem -DestinationKeyPath RegistryValuesMoved
+        Assert-Equal (@($moved | Get-WcmItemRegistryValue).Count) 6
+
+        $handle = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey("$fixture\CurrentUser\*\shell\RegistryValuesMoved")
+        try {
+            Assert-Equal $handle.GetValueKind('ExtraExpandString').ToString() ExpandString
+            Assert-Equal $handle.GetValueKind('ExtraDWord').ToString() DWord
+            Assert-Equal $handle.GetValueKind('ExtraQWord').ToString() QWord
+            Assert-Equal $handle.GetValueKind('ExtraMultiString').ToString() MultiString
+            Assert-Equal $handle.GetValueKind('ExtraBinary').ToString() Binary
+        }
+        finally { $handle.Dispose() }
+
+        $moved | Remove-WcmItemRegistryValue -Name ExtraString
+        Assert-Equal (@($moved | Get-WcmItemRegistryValue).Count) 5
+        Assert-Fails { $moved | Get-WcmItemRegistryValue -Name ExtraString } 'does not exist'
+        $moved | Remove-WcmItem -WhatIf
+        Assert-Equal (Test-WcmCommandItem -Target File -Scope CurrentUser -LiteralKeyPath RegistryValuesMoved) $true
+
+        $group = New-WcmItem -Target Directory -Type Group -Key RegistryValueGroup -Name RegistryValueGroup
+        $group | Set-WcmItemRegistryValue -Name GroupFlag -Kind DWord -Value 1
+        Assert-Equal (Get-WcmItemRegistryValue -Target Directory -Scope CurrentUser -LiteralKeyPath RegistryValueGroup -Name GroupFlag).Value ([uint32] 1)
+        $groupCopy = $group | Copy-WcmItem -DestinationKeyPath RegistryValueGroupCopy
+        Assert-Equal (@($groupCopy | Get-WcmItemRegistryValue).Count) 1
+    }
+
+    It 'protects built-in registry values and validates names, kinds and payloads' {
+        $item = New-WcmItem -Target File -Key ReservedValues -Name ReservedValues -Command command
+        foreach ($name in '', 'Icon', 'MUIVerb', 'SubCommands', 'AppliesTo', 'Extended', 'Position',
+            'MultiSelectModel', 'HasLUAShield', 'PSWindowsContextMenuManager.Metadata',
+            'ExplorerCommandHandler', 'ExtendedSubCommandsKey', 'DelegateExecute',
+            'ProgrammaticAccessOnly', 'LegacyDisable') {
+            if ($name) {
+                Assert-Fails { $item | Set-WcmItemRegistryValue -Name $name -Kind String -Value data } 'managed by|unsupported item structure'
+                Assert-Fails { $item | Remove-WcmItemRegistryValue -Name $name } 'managed by|unsupported item structure'
+                Assert-Fails { $item | Get-WcmItemRegistryValue -Name $name } 'managed by|unsupported item structure'
+            }
+            else {
+                Assert-Fails { $item | Set-WcmItemRegistryValue -Name $name -Kind String -Value data } 'null or empty'
+            }
+        }
+        Assert-Fails { $item | Set-WcmItemRegistryValue -Name InvalidKind -Kind None -Value value } 'ValidateSet'
+        Assert-Fails { $item | Set-WcmItemRegistryValue -Name InvalidString -Kind String -Value 42 } 'require a string'
+        Assert-Fails { $item | Set-WcmItemRegistryValue -Name InvalidDWord -Kind DWord -Value ([long] 4294967296) } '32-bit integer'
+        Assert-Fails { $item | Set-WcmItemRegistryValue -Name InvalidMultiString -Kind MultiString -Value one } 'string array'
+        Assert-Fails { $item | Set-WcmItemRegistryValue -Name InvalidBinary -Kind Binary -Value @(1,2) } 'byte array'
+        Assert-Fails { $item | Set-WcmItemRegistryValue -Name BadName -Kind String -Value ("Bad$([char]0)Value") } 'null characters'
+        Assert-Equal (@($item | Get-WcmItemRegistryValue).Count) 0
+
+        $stale = New-WcmItem -Target File -Key StaleValueItem -Name Command -Command command
+        $stale | Remove-WcmItem
+        $null = New-WcmItem -Target File -Type Group -Key StaleValueItem -Name Group
+        Assert-Fails { $stale | Set-WcmItemRegistryValue -Name Extra -Kind String -Value value } 'type.*changed'
+        Assert-Fails { $stale | Get-WcmItemRegistryValue } 'type.*changed'
+    }
+
+    It 'honors WhatIf and supports registry value operations by item path' {
+        $item = New-WcmItem -Target Directory -Key ValuePreview -Name Preview -Command command
+        $before = (Get-FixtureSnapshot) -join "\n"
+        Set-WcmItemRegistryValue -Target Directory -Scope CurrentUser -LiteralKeyPath ValuePreview -Name PreviewValue -Kind DWord -Value 7 -WhatIf
+        Assert-Equal ((Get-FixtureSnapshot) -join "\n") $before
+        $null = Set-WcmItemRegistryValue -Target Directory -Scope CurrentUser -LiteralKeyPath ValuePreview -Name PreviewValue -Kind DWord -Value 7
+        $before = (Get-FixtureSnapshot) -join "\n"
+        Remove-WcmItemRegistryValue -Target Directory -Scope CurrentUser -LiteralKeyPath ValuePreview -Name PreviewValue -WhatIf
+        Assert-Equal ((Get-FixtureSnapshot) -join "\n") $before
+        Remove-WcmItemRegistryValue -Target Directory -Scope CurrentUser -LiteralKeyPath ValuePreview -Name PreviewValue
+        Assert-Equal (@(Get-WcmItemRegistryValue -Target Directory -Scope CurrentUser -LiteralKeyPath ValuePreview).Count) 0
+        Assert-Equal (Get-WcmItem -Target Directory -Scope CurrentUser -LiteralKeyPath ValuePreview).Name Preview
+        Assert-Fails { Remove-WcmItemRegistryValue -Target Directory -Scope CurrentUser -LiteralKeyPath ValuePreview -Name Missing } 'does not exist'
+    }
+
     It 'refuses unknown, delegated, mixed and externally referenced registrations' {
         $base = 'CurrentUser\*\shell'
         foreach ($name in 'Programmatic','Delegate','Handler','Mixed','External','List','Empty','Other') {
@@ -276,8 +395,9 @@ Describe 'Wcm public API' {
         Set-FixtureValue "$base\Other" OtherValue keep
         Set-FixtureValue "$base\MetadataOnly" 'PSWindowsContextMenuManager.Metadata' '{"Project":"Tools"}'
         $saved = (Get-FixtureSnapshot) -join "\n"
-        Assert-Equal (@(Get-WcmChildItem -Target File -Scope CurrentUser).Count) 0
-        foreach ($key in 'Programmatic','Delegate','Handler','Mixed','External','List','Empty','Other','MetadataOnly') {
+        Assert-Equal (@(Get-WcmChildItem -Target File -Scope CurrentUser).Count) 1
+        Assert-Equal (Get-WcmItemRegistryValue -Target File -Scope CurrentUser -LiteralKeyPath Other -Name OtherValue).Value keep
+        foreach ($key in 'Programmatic','Delegate','Handler','Mixed','External','List','Empty','MetadataOnly') {
             Assert-Equal (Test-WcmKeyPath -Target File -Scope CurrentUser -LiteralKeyPath $key) $false
             Assert-Fails { Remove-WcmItem -Target File -LiteralKeyPath $key -Recurse } 'supported menu item'
             Assert-Fails { New-WcmItem -Target File -Key $key -Name X -Command X } 'already exists'
