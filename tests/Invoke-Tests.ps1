@@ -12,7 +12,7 @@ if (!$pester -or $pester.Version -lt [version]'5.0') {
 
 $repo = Split-Path $PSScriptRoot
 $moduleName = 'PSWindowsContextMenuManager'
-$testFile = Join-Path $PSScriptRoot 'Menu.Tests.ps1'
+$testFiles = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.Tests.ps1' -File | ForEach-Object FullName)
 $temp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
 $leaf = 'Wcm.PackageTests-' + [guid]::NewGuid().ToString('N')
 $stage = Join-Path $temp $leaf
@@ -56,7 +56,8 @@ try {
         $assembly = Join-Path $library 'Wcm.Windows.dll'
         $compileWorker = Join-Path $PSScriptRoot 'Compile-HostBackend.ps1'
         & $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $compileWorker `
-            -SourcePath (Join-Path $repo 'Wcm.Windows/RegistryStore.cs') -OutputAssembly $assembly
+            -SourcePath @(Get-ChildItem -LiteralPath (Join-Path $repo 'Wcm.Windows') -Filter '*.cs' -File | ForEach-Object FullName) `
+            -OutputAssembly $assembly
         if ($LASTEXITCODE -ne 0) { throw 'Failed to compile a host-local backend assembly.' }
     }
 
@@ -74,7 +75,7 @@ try {
     $testWorker = Join-Path $PSScriptRoot 'Invoke-PesterContainer.ps1'
     $pesterManifest = Join-Path $pester.ModuleBase 'Pester.psd1'
     & $testHost -NoLogo -NoProfile -ExecutionPolicy Bypass -File $testWorker `
-        -PesterManifest $pesterManifest -ModuleManifest $manifestPath -TestFile $testFile
+        -PesterManifest $pesterManifest -ModuleManifest $manifestPath -TestFile ($testFiles -join ';')
     if ($LASTEXITCODE -ne 0) { throw 'Package integration tests failed.' }
 } finally {
     $module = Get-Module $moduleName

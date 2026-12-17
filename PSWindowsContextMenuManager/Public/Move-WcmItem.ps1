@@ -30,7 +30,18 @@ function Move-WcmItem {
         [ValidateSet('CurrentUser','LocalMachine')][string] $DestinationScope
     )
     process {
-        try { Invoke-WcmChange 'Move' $PSBoundParameters $PSCmdlet }
+        try {
+            $ref = Resolve-WcmItemReference $PSBoundParameters 'CurrentUser'
+            # Typed copies; PowerShell variable names ignore case, so they cannot reuse the parameter names.
+            $toTarget = if ($DestinationTarget) { [Wcm.Windows.MenuTarget] $DestinationTarget } else { $null }
+            $toScope = if ($DestinationScope) { [Wcm.Windows.MenuScope] $DestinationScope } else { $null }
+            $editor = New-WcmEditor
+            $item = Invoke-WcmPendingChange {
+                $editor.PrepareMove($ref.Target, $ref.Scope, $ref.KeyPath, $DestinationKeyPath,
+                    $toTarget, $toScope, $ref.ExpectedType)
+            } $PSCmdlet
+            if ($item) { ConvertTo-WcmItem $item }
+        }
         catch { $PSCmdlet.WriteError($_) }
     }
 }

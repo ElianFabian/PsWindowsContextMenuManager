@@ -26,7 +26,13 @@ function Remove-WcmItem {
         [switch] $Recurse
     )
     process {
-        try { Invoke-WcmChange 'Remove' $PSBoundParameters $PSCmdlet }
+        try {
+            $ref = Resolve-WcmItemReference $PSBoundParameters 'CurrentUser'
+            $editor = New-WcmEditor
+            $null = Invoke-WcmPendingChange {
+                $editor.PrepareRemove($ref.Target, $ref.Scope, $ref.KeyPath, [bool] $Recurse, $ref.ExpectedType)
+            } $PSCmdlet
+        }
         catch { $PSCmdlet.WriteError($_) }
     }
 }

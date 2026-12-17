@@ -18,9 +18,9 @@ function Split-WcmKeyPath {
     process {
         foreach ($path in $LiteralKeyPath) {
             try {
-                $logical = ConvertTo-WcmLogicalPath $path
-                if ($Leaf) { $logical.Split('\')[-1] }
-                else { Get-WcmParentPath $logical }
+                $logical = Invoke-WcmApi { [Wcm.Windows.MenuKeyPath]::Normalize($path) }
+                if ($Leaf) { [Wcm.Windows.MenuKeyPath]::GetLeaf($logical) }
+                else { [Wcm.Windows.MenuKeyPath]::GetParent($logical) }
             } catch { $PSCmdlet.WriteError($_) }
         }
     }

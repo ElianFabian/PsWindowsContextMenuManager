@@ -1,17 +1,25 @@
 # PsWindowsContextMenuManager
 
-Create and manage classic Windows Explorer context menu commands and local cascading groups from PowerShell. A menu item has a logical key path, an Explorer target, a physical or effective registry scope, and optional metadata. The module recognizes existing entries written in the same format.
+Create and manage classic Windows Explorer context menu commands and local cascading groups from PowerShell. A menu item has a logical key path, an Explorer target, a physical or effective registry scope, and optional additional registry values. The module recognizes existing entries written in the same format.
 
-## Import
+## Install
 
-Use Windows PowerShell 5.1 or PowerShell 7 on Windows. From this checkout run:
+Use Windows PowerShell 5.1 or PowerShell 7 on Windows.
+
+To install a release, download `PSWindowsContextMenuManager-<version>.zip` from the [releases page](https://github.com/ElianFabian/PsWindowsContextMenuManager/releases). Extract its `PSWindowsContextMenuManager` directory into a directory on `$env:PSModulePath`, then import the module by name. The package includes the compiled `Wcm.Windows` library for both PowerShell editions, so it does not need the .NET SDK.
 
 ```powershell
-Import-Module .\PSWindowsContextMenuManager\PSWindowsContextMenuManager.psd1
+Import-Module PSWindowsContextMenuManager
 Get-Command -Module PSWindowsContextMenuManager
 ```
 
-For installation by name, copy the inner `PsWindowsContextMenuManager` directory to a directory on `$env:PSModulePath`. Removing the module files leaves existing Explorer registrations in place.
+To use a source checkout instead, import the manifest directly. Without a built library, the module compiles the `Wcm.Windows` sources when it is imported.
+
+```powershell
+Import-Module .\PSWindowsContextMenuManager\PSWindowsContextMenuManager.psd1
+```
+
+Removing the module files leaves existing Explorer registrations in place.
 
 ## Create and edit a menu
 
@@ -19,12 +27,12 @@ This example adds a Shift-only file menu for the current user. Choose unused key
 
 ```powershell
 $group = New-WcmItem -Target File -Type Group -Key MyTextTools -Name 'Text tools' -Extended
-$item = New-WcmItem -Target File -ParentLiteralKeyPath MyTextTools -Key OpenText -Name 'Open as text' -Command 'notepad.exe "%1"' -Metadata @{ Project = 'TextTools' }
+$item = New-WcmItem -Target File -ParentLiteralKeyPath MyTextTools -Key OpenText -Name 'Open as text' -Command 'notepad.exe "%1"'
 
 Get-WcmChildItem -Target File -Scope CurrentUser -LiteralKeyPath MyTextTools
 $item | Set-WcmItemProperty -Name 'Open in Notepad'
 Get-WcmChildItem -Target File -Scope CurrentUser -Recurse
-    | Where-Object { $_.Metadata['Project'] -eq 'TextTools' }
+    | Where-Object { $_.Type -eq 'Command' -and $_.KeyPath -like 'MyTextTools\*' }
     | Select-Object Name, Target, Type, Scope, KeyPath
 
 $group | Remove-WcmItem -Recurse -WhatIf
@@ -66,22 +74,45 @@ Read commands default to `Effective`, the merged `HKEY_CLASSES_ROOT` view. Mutat
 | `Split-WcmKeyPath`, `ConvertTo-WcmRegistryPath` | Split a literal logical path or resolve a supported path to its registry location. |
 | `Invoke-WcmItem` | Open a separate Registry Editor window at an item's key. It uses Regedit's per-user `LastKey` setting and does not require RegJump. |
 
-See the [Usage Guide](docs/USAGE-GUIDE.md) for examples covering every public command, nested menus, metadata, additional registry values, scope behavior, mutations, and the `AppliesTo` condition DSL.
+See the [Usage Guide](docs/USAGE-GUIDE.md) for examples covering every public command, nested menus, additional registry values, scope behavior, mutations, and the `AppliesTo` condition DSL.
 
 A command exposes `Command`, `SelectionMode`, `AppliesTo`, and `ShowUacShield`. `ShowUacShield` displays an indicator only; it does not elevate the command. Build a comparison with `New-WcmCondition -Property FileExtension -Equal '.png'`, then combine comparisons in `-AllOf` or `-AnyOf` script blocks. A group exposes `ChildCount` and has no selection mode. `Single` restricts the verb to one selected object, `Batch` maps to the Shell's `Player` model, and `PerItem` maps to `Document`. This controls Shell activation policy; it does not by itself make a script accept a batch of paths. Clear an explicit command selection mode with `Set-WcmItemProperty -SelectionMode ''`. On each item `IsExtended` describes its own Shift marker. A child of a Shift-only group can therefore have `IsExtended = $false`. Clear root flags with `-Extended:$false` or `-Position ''`. Clear an icon with `-IconPath ''`. Read all snapshot properties with `Select-Object *`.
 
 ## Registry safety
 
-Each item mutation uses one Windows registry transaction, including destination verification and source removal during a move. A failed operation rolls back the item and its newly created containers. Multiple pipeline inputs are processed individually. All five mutation commands support `-WhatIf` and `-Confirm`.
+Each item mutation uses one Windows registry transaction, including destination verification and source removal during a move. A failed operation rolls back the item and its newly created containers. Multiple pipeline inputs are processed individually. Every command that writes (`New-WcmItem`, `Set-WcmItemProperty`, `Copy-WcmItem`, `Move-WcmItem`, `Remove-WcmItem`, `Set-WcmItemRegistryValue` and `Remove-WcmItemRegistryValue`) supports `-WhatIf` and `-Confirm`. Each change is validated completely before `-WhatIf` or `-Confirm` is shown, so a preview reports the same errors as the real command.
 
-The classifier checks the verb and its implementation keys before editing. A supported group can list a recognized child alongside an unknown sibling, but a transfer or recursive removal of the group fails if it would affect that sibling. A matching label or metadata value alone gives no authority to modify a key. This applies to entries created by other tools as well. [Windows transacted registry operations](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regopenkeytransactedw)
+The classifier checks the verb and its implementation keys before editing. A supported group can list a recognized child alongside an unknown sibling, but a transfer or recursive removal of the group fails if it would affect that sibling. A matching label or registry value alone gives no authority to modify a key. This applies to entries created by other tools as well. [Windows transacted registry operations](https://learn.microsoft.com/en-us/windows/win32/api/winreg/nf-winreg-regopenkeytransactedw)
 
 ## Tests
 
-Run `.\tests\Invoke-Tests.ps1` from Windows PowerShell 5.1 and from PowerShell 7. The runner imports an extracted module ZIP and uses Pester. It can also load a specific Pester installation with `-PesterManifest`.
+Run `.\tests\Invoke-Tests.ps1` from Windows PowerShell 5.1 and from PowerShell 7. The runner imports an extracted module ZIP and runs every `*.Tests.ps1` file with Pester: `ContextMenuReader.Tests.ps1` and `ContextMenuEditor.Tests.ps1` cover the menu rules through the .NET API, and `Menu.Tests.ps1` covers only the PowerShell layer: exports, packaging, parameter binding, pipeline input, `-WhatIf`, snapshots, completion and output objects. It can also load a specific Pester installation with `-PesterManifest`.
 
-Each integration case redirects all three scopes to a unique `HKCU\Software\Wcm.Tests.<guid>` fixture outside Explorer's classes. The suite verifies the fixture owner and an adjacent sentinel before cleanup. It exercises rollback after partial writes, concurrent creation, ambiguous scopes, unknown descendants and raw registry value types. Navigation uses a test double so the suite can run unattended.
+Each integration case redirects all three scopes to a unique `HKCU\Software\Wcm.Tests.<guid>` fixture outside Explorer's classes. The suite verifies the fixture owner and an adjacent sentinel before cleanup. The suite exercises rollback after partial writes, concurrent creation, access denied, ambiguous scopes, unknown descendants and raw registry value types. The Registry Editor test sets `LastKey` and checks the prepared process without starting Regedit, so the suite can run unattended.
 
 ## Windows .NET backend
 
-The `Wcm.Windows` project contains the Windows registry transaction and storage layer shared by the module and the planned CLI. PowerShell 5.1 loads its `net452` build; PowerShell 7 loads its `netstandard2.0` build. The module's cmdlets remain the PowerShell-facing API and preserve their current pipeline and `ShouldProcess` behavior. See [Windows backend development](docs/WINDOWS-BACKEND.md) for the build and packaging flow.
+All of the tool's behavior lives in the `Wcm.Windows` .NET library, so other front ends, such as a planned CLI, can reuse it. The PowerShell module is a thin layer over it: it binds parameters and the pipeline, asks for `ShouldProcess` confirmation, completes paths and shapes output objects.
+
+- `ContextMenuReader` reads items (`GetItem`, `TryGetItem`, `GetChildItems`) as `ContextMenuItem` snapshots, including each item's additional registry values.
+- `ContextMenuEditor` creates, updates, copies, moves and removes items and sets or removes additional registry values. Each `Prepare…` method validates the request in a registry transaction and returns a `PendingMenuChange` that describes the change (`Action`, `Target`) and writes it only on `Commit()`.
+- `MenuCondition` builds validated `AppliesTo` conditions; `MenuKeyPath` and `MenuRegistryValues` hold the path and value rules; `RegistryEditorLauncher` opens Registry Editor at a key.
+
+This example uses the library directly, without the cmdlets:
+
+```csharp
+using Wcm.Windows;
+
+var reader = new ContextMenuReader();
+foreach (ContextMenuItem item in reader.GetChildItems(MenuTarget.File, null, MenuScope.CurrentUser, int.MaxValue))
+    Console.WriteLine($"{item.KeyPath}: {item.Name}");
+
+var changes = new MenuItemChanges { Name = "Open as text", Command = "notepad.exe \"%1\"" };
+using (var pending = new ContextMenuEditor().PrepareCreate(MenuTarget.File, MenuScope.CurrentUser, null, "OpenText", MenuItemType.Command, changes))
+{
+    Console.WriteLine($"{pending.Action}: {pending.Target}");   // Ask for confirmation here.
+    ContextMenuItem created = pending.Commit();
+}
+```
+
+By default the API uses the standard class registrations; pass a `MenuRegistryRoot` for each scope to use other locations, such as an offline hive loaded under `HKEY_USERS`. PowerShell 5.1 loads its `net452` build; PowerShell 7 loads its `netstandard2.0` build. See [Windows backend development](docs/WINDOWS-BACKEND.md) for the build and packaging flow.

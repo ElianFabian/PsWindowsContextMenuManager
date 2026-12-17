@@ -24,23 +24,16 @@ function Get-WcmChildItem {
         [uint32] $Depth
     )
     process {
-        $levels = [long]$Depth
-        if ($Recurse -and !$PSBoundParameters.ContainsKey('Depth')) { $levels = [long]::MaxValue }
-        [ArgumentCompleter([WcmMenuPathCompleter])]
+        # -Depth counts levels below the direct children; the reader counts item levels.
+        $maxDepth = [int][Math]::Min([long]$Depth + 1, [int]::MaxValue)
+        if ($Recurse -and !$PSBoundParameters.ContainsKey('Depth')) { $maxDepth = [int]::MaxValue }
         $paths = $LiteralKeyPath
-        if (!$PSBoundParameters.ContainsKey('LiteralKeyPath')) { $paths = @('') }
+        if (!$PSBoundParameters.ContainsKey('LiteralKeyPath')) { $paths = @($null) }
+        $reader = New-WcmReader
         foreach ($path in $paths) {
             try {
-                $loc = New-WcmLocation $Target $Scope $path
-                if ($path) {
-                    $shape = Get-WcmRequiredShape $loc
-                    if ($shape.Type -eq 'Command') {
-                        ConvertTo-WcmItem $loc $shape
-                        continue
-                    }
-                    $body = $shape.Body
-                } else { $body = $loc.Store.Read("$($loc.Path)\shell") }
-                if ($body) { Get-WcmChildren $loc $body $levels }
+                $children = Invoke-WcmApi { $reader.GetChildItems($Target, $path, $Scope, $maxDepth) }
+                foreach ($child in $children) { ConvertTo-WcmItem $child }
             } catch { $PSCmdlet.WriteError($_) }
         }
     }

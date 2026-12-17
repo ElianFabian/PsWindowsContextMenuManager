@@ -41,7 +41,14 @@ function Set-WcmItemRegistryValue {
     )
     process {
         try {
-            Invoke-WcmItemRegistryValueChange 'Set' $PSBoundParameters $PSCmdlet
+            $ref = Resolve-WcmItemReference $PSBoundParameters 'CurrentUser'
+            $data = Get-WcmBaseObject $Value
+            $editor = New-WcmEditor
+            $result = Invoke-WcmPendingChange {
+                $editor.PrepareSetRegistryValue($ref.Target, $ref.Scope, $ref.KeyPath, $Name,
+                    [Microsoft.Win32.RegistryValueKind] $Kind, $data, $ref.ExpectedType)
+            } $PSCmdlet
+            if ($result) { ConvertTo-WcmItemRegistryValue $result }
         }
         catch {
             $PSCmdlet.WriteError($_)

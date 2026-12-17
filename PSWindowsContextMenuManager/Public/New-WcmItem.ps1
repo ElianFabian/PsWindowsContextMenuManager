@@ -41,14 +41,16 @@ function New-WcmItem {
         [string] $SelectionMode,
 
         [psobject] $AppliesTo,
-        [switch] $ShowUacShield,
-
-        [ValidateNotNull()]
-        [System.Collections.IDictionary] $Metadata
+        [switch] $ShowUacShield
     )
     process {
         try {
-            Invoke-WcmChange 'New' $PSBoundParameters $PSCmdlet
+            $changes = New-WcmItemChanges $PSBoundParameters
+            $editor = New-WcmEditor
+            $item = Invoke-WcmPendingChange {
+                $editor.PrepareCreate($Target, $Scope, $ParentLiteralKeyPath, $Key, $Type, $changes)
+            } $PSCmdlet
+            if ($item) { ConvertTo-WcmItem $item }
         }
         catch {
             $PSCmdlet.WriteError($_)

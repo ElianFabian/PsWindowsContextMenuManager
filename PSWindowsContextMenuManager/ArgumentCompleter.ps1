@@ -2,8 +2,8 @@ function Get-WcmPathCompletion {
     param($commandName, $parameterName, $wordToComplete, $commandAst, $fakeBoundParameters)
     $prefix = $wordToComplete -replace "^'|'$","" -replace "''","'"
     $prefix = $prefix.Trim('"').Replace('/', '\')
-    $parent = Get-WcmParentPath $prefix
-    $leaf = $prefix.Substring($prefix.LastIndexOf('\') + 1)
+    $parent = [Wcm.Windows.MenuKeyPath]::GetParent($prefix)
+    $leaf = [Wcm.Windows.MenuKeyPath]::GetLeaf($prefix)
     $target = $fakeBoundParameters['Target']
     $scope = $fakeBoundParameters['Scope']
     if ($fakeBoundParameters['InputObject']) {
@@ -28,26 +28,25 @@ function Get-WcmPathCompletion {
         $scope = @($scope)
     }
     $targets = @($target)
-    if (!$target) { $targets = $script:classes.Keys }
+    if (!$target) { $targets = [Enum]::GetNames([Wcm.Windows.MenuTarget]) }
     $matchesByPath = @{}
+    $reader = New-WcmReader
     foreach ($physicalScope in $scope) {
       foreach ($context in $targets) {
         try {
-            $loc = New-WcmLocation $context $physicalScope $parent
+            $parentPath = $null
             if ($parent) {
-                $shape = Find-WcmShape $loc
-                if (!$shape -or $shape.Type -ne 'Group') { continue }
-                $body = $shape.Body
-            } else { $body = $loc.Store.Read("$($loc.Path)\shell") }
-            if (!$body) { continue }
-            foreach ($child in Get-WcmChildShapes $loc $body) {
-                if ($parameterName -ne 'LiteralKeyPath' -and $child.Shape.Type -ne 'Group') { continue }
+                $parentItem = $reader.TryGetItem($context, $parent, $physicalScope)
+                if (!$parentItem -or $parentItem.Type -ne 'Group') { continue }
+                $parentPath = $parentItem.KeyPath
+            }
+            foreach ($child in $reader.GetChildItems($context, $parentPath, $physicalScope, 1)) {
+                if ($parameterName -ne 'LiteralKeyPath' -and $child.Type -ne 'Group') { continue }
                 $key = $child.KeyPath.Split('\')[-1]
                 if (!$key.StartsWith($leaf, [StringComparison]::OrdinalIgnoreCase)) { continue }
                 $value = $child.KeyPath
                 if ($parameterName -eq 'DestinationKeyPath') { $value += '\' }
-                $label = $child.Shape.Node.Values[$child.Shape.Label].Data
-                $description = "$physicalScope - $($child.Shape.Type) - $label"
+                $description = "$physicalScope - $($child.Type) - $($child.Name)"
                 $matchesByPath[$value] = @($matchesByPath[$value] | Where-Object { $_ -ne $description }) + $description
             }
         } catch { continue }

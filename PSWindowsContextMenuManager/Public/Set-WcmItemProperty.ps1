@@ -3,7 +3,7 @@ function Set-WcmItemProperty {
     .SYNOPSIS
         Update only the supplied properties on an existing supported item.
     .EXAMPLE
-        Set-WcmItemProperty -Target File -LiteralKeyPath 'Tools\Inspect' -Metadata @{ Project = 'Tools' } -WhatIf
+        Set-WcmItemProperty -Target File -LiteralKeyPath 'Tools\Inspect' -Name 'Inspect file' -WhatIf
     #>
     [CmdletBinding(SupportsShouldProcess, DefaultParameterSetName='Path')]
     [OutputType('Wcm.MenuItem')]
@@ -39,17 +39,17 @@ function Set-WcmItemProperty {
         [ValidateSet('', 'Single', 'Batch', 'PerItem')]
         [string] $SelectionMode,
         [psobject] $AppliesTo,
-        [switch] $ShowUacShield,
-
-        [ValidateNotNull()]
-        [System.Collections.IDictionary] $Metadata,
-
-        [ValidateNotNullOrEmpty()]
-        [string[]] $RemoveMetadataKey
+        [switch] $ShowUacShield
     )
     process {
         try {
-            Invoke-WcmChange 'Set' $PSBoundParameters $PSCmdlet
+            $ref = Resolve-WcmItemReference $PSBoundParameters 'CurrentUser'
+            $changes = New-WcmItemChanges $PSBoundParameters
+            $editor = New-WcmEditor
+            $item = Invoke-WcmPendingChange {
+                $editor.PrepareUpdate($ref.Target, $ref.Scope, $ref.KeyPath, $changes, $ref.ExpectedType)
+            } $PSCmdlet
+            if ($item) { ConvertTo-WcmItem $item }
         }
         catch {
             $PSCmdlet.WriteError($_)

@@ -8,6 +8,7 @@ param(
     [string] $ModuleManifest,
 
     [Parameter(Mandatory)]
+    # One or more test file paths separated by semicolons (process arguments cannot carry an array).
     [string] $TestFile
 )
 
@@ -18,7 +19,7 @@ if (!$pester -or $pester.Version -lt [version]'5.0') {
     throw "This test suite requires Pester 5 or later; found Pester $($pester.Version)."
 }
 
-$container = New-PesterContainer -Path $TestFile -Data @{ ModuleManifest = $ModuleManifest }
+$container = New-PesterContainer -Path ($TestFile -split ';') -Data @{ ModuleManifest = $ModuleManifest }
 $result = Invoke-Pester -Container $container -PassThru
 if ($result.FailedCount -or !$result.PassedCount -or $result.Result -ne 'Passed') {
     exit 1

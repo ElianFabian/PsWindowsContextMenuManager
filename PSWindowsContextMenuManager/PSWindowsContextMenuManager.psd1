@@ -1,6 +1,6 @@
 @{
     RootModule = 'PSWindowsContextMenuManager.psm1'
-    ModuleVersion = '0.3.0'
+    ModuleVersion = '0.4.0'
     GUID = 'b8a2f9d2-8b5a-4bdf-b50a-99214b63410e'
     Author = 'ElianFabian'
     Description = 'Manage custom Windows Explorer commands and cascading menu groups.'

@@ -2,11 +2,25 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-17
 
 ### Changed
 
-- Started extracting the Windows transactional registry backend into the `Wcm.Windows` .NET assembly. The PowerShell module loads the compiled backend from packages and uses the same source as a development fallback.
+- All menu logic moved into the `Wcm.Windows` .NET library: registry transactions, the supported-layout rules, reads, writes, validation, additional registry values, `AppliesTo` conditions, key paths and opening Registry Editor. The cmdlets are now thin wrappers that keep their parameters, pipeline, `-WhatIf`/`-Confirm` and output objects.
+- The release package includes the compiled library for Windows PowerShell 5.1 (`lib/net452`) and PowerShell 7 (`lib/netstandard2.0`). A source checkout without a built library compiles the sources at import.
+- Every write is validated completely before `-WhatIf` or `-Confirm`, so a preview reports the same errors as the real command.
+- `AppliesTo` conditions are validated when `New-WcmCondition` creates them instead of when they are applied. `New-WcmCondition` returns a `Wcm.Windows.MenuCondition` (still tagged `Wcm.MenuCondition`).
+
+### Removed
+
+- **Breaking:** the metadata feature. `New-WcmItem` no longer accepts `-Metadata`; `Set-WcmItemProperty` no longer accepts `-Metadata` or `-RemoveMetadataKey`; `Wcm.MenuItem` no longer has a `Metadata` property. Use additional registry values (`*-WcmItemRegistryValue`) to store data on an item.
+- Existing `PSWindowsContextMenuManager.Metadata` values are no longer reserved. They are reported by `Get-WcmItemRegistryValue`, kept on copy and move, and can be removed with `Remove-WcmItemRegistryValue`. Malformed JSON in that value no longer blocks operations on the item.
+
+### Added
+
+- A read-only .NET API in `Wcm.Windows`: `ContextMenuReader.GetItem` and `ContextMenuReader.GetChildItems` (and `TryGetItem`) return read-only `ContextMenuItem` snapshots for the `File`, `Directory`, `Desktop` and `Drive` targets in any scope. A `MenuRegistryRoot` per scope can point the reader at other class registrations, such as an offline hive.
+- A .NET write API: `ContextMenuEditor` prepares creations, updates, copies, moves, removals and additional registry value changes as `PendingMenuChange` objects that are written only on `Commit()`. `MenuItemChanges` lists the properties to change; `MenuCondition`, `MenuKeyPath`, `MenuRegistryValues` and `RegistryEditorLauncher` expose the condition, path, value and Registry Editor rules.
+- Integration tests for the .NET API in `tests/ContextMenuReader.Tests.ps1` and `tests/ContextMenuEditor.Tests.ps1`, which now hold the tests for menu rules. `tests/Menu.Tests.ps1` keeps only the tests for the PowerShell layer. The test runner now runs every `*.Tests.ps1` file.
 
 ## [0.3.0] - 2026-12-16
 

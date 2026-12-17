@@ -111,28 +111,19 @@ function New-WcmCondition {
             $Operator = $PSCmdlet.ParameterSetName
             $Value = $PSBoundParameters[$Operator]
         }
-        return [pscustomobject]@{
-            PSTypeName = 'Wcm.MenuCondition'
-            Kind       = 'Property'
-            Property   = $Property
-            Operator   = $Operator
-            Value      = $Value
-        }
-    }
-    if ($PSCmdlet.ParameterSetName -eq 'AllOf') {
-        $block = $AllOf
+        $data = Get-WcmBaseObject $Value
+        $condition = Invoke-WcmApi { [Wcm.Windows.MenuCondition]::Compare($Property, $Operator, $data) }
     }
     else {
-        $block = $AnyOf
+        $block = if ($PSCmdlet.ParameterSetName -eq 'AllOf') { $AllOf } else { $AnyOf }
+        $children = @(& $block | ForEach-Object { Get-WcmBaseObject $_ })
+        if (-not $children.Count -or @($children | Where-Object { $_ -isnot [Wcm.Windows.MenuCondition] }).Count) {
+            throw 'Condition blocks must emit one or more New-WcmCondition objects only.'
+        }
+        $groupOperator = [Wcm.Windows.MenuConditionGroupOperator] $PSCmdlet.ParameterSetName
+        $condition = Invoke-WcmApi { [Wcm.Windows.MenuConditionGroup]::new($groupOperator, [Wcm.Windows.MenuCondition[]] $children) }
     }
-    $children = @(& $block)
-    if (-not $children.Count -or @($children | Where-Object { $_.PSTypeNames -notcontains 'Wcm.MenuCondition' }).Count) {
-        throw 'Condition blocks must emit one or more New-WcmCondition objects only.'
-    }
-    [pscustomobject]@{
-        PSTypeName = 'Wcm.MenuCondition'
-        Kind       = 'Group'
-        Operator   = $PSCmdlet.ParameterSetName
-        Children   = $children
-    }
+    $wrapped = [psobject]::AsPSObject($condition)
+    $wrapped.PSObject.TypeNames.Insert(0, 'Wcm.MenuCondition')
+    $wrapped
 }

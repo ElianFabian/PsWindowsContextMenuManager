@@ -191,7 +191,7 @@ Clear a condition by explicitly passing `$null`:
 $item = $item | Set-WcmItemProperty -AppliesTo $null
 ```
 
-Raw AQS strings are not accepted as `-AppliesTo`. The module only accepts condition objects created by `New-WcmCondition` so it can validate and escape the supported inputs.
+Raw AQS strings are not accepted as `-AppliesTo`. The module only accepts condition objects created by `New-WcmCondition`, which validates and escapes the supported inputs when it creates the condition. An invalid property, operator or value fails at `New-WcmCondition`, before any item is changed.
 
 ## Selection mode, Shift visibility, and the UAC shield
 
@@ -244,25 +244,16 @@ Get-WcmChildItem -Target File -Scope CurrentUser -Recurse
     | Select-Object Target, Type, Scope, KeyPath, Name, IsExtended, SelectionMode, AppliesTo
 ```
 
-Groups expose `ChildCount`; commands expose `Command`. Both can expose `IconPath`, `Position`, `AppliesTo`, `IsExtended`, `Scope`, and `Metadata`. Command-only fields such as `SelectionMode` and `ShowUacShield` are null/false for groups.
+Groups expose `ChildCount`; commands expose `Command`. Both can expose `IconPath`, `Position`, `AppliesTo`, `IsExtended`, and `Scope`. Additional registry values are read with `Get-WcmItemRegistryValue`. Command-only fields such as `SelectionMode` and `ShowUacShield` are null/false for groups.
 
-## Update labels, commands, icons, and metadata
+## Update labels, commands, and icons
 
 Only explicitly supplied properties are changed. This preserves unrelated settings:
 
 ```powershell
 $item = $item | Set-WcmItemProperty `
     -Name 'Optimize PNG image' `
-    -IconPath 'C:\Tools\OptimizePng.ico' `
-    -Metadata @{ Project = 'ImageTools'; Owner = 'Graphics' }
-```
-
-Metadata keys and values must be strings. Update or remove selected keys without replacing the other entries:
-
-```powershell
-$item = $item | Set-WcmItemProperty `
-    -Metadata @{ Owner = 'Media' } `
-    -RemoveMetadataKey Project
+    -IconPath 'C:\Tools\OptimizePng.ico'
 ```
 
 ## Read and manage additional registry values
@@ -282,7 +273,9 @@ $item | Remove-WcmItemRegistryValue -Name NoWorkingDirectory -WhatIf
 
 The supported `-Kind` values are `String`, `ExpandString`, `DWord`, `QWord`, `MultiString`, and `Binary`. Their data must be a string, string array, 32-bit integer, 64-bit integer, or byte array as appropriate. `Get-WcmItemRegistryValue` returns `Wcm.ItemRegistryValue` objects with `Target`, `Type`, `Scope`, `KeyPath`, `RegistryPath`, `Name`, `Kind`, and `Value`. Without `-Name`, it lists every additional value. `Set` creates a missing value or replaces an existing one; both write commands support `-WhatIf` and `-Confirm`.
 
-The cmdlets reject names already handled by item properties, including the default display name, `Icon`, `MUIVerb`, `Extended`, `Position`, `AppliesTo`, `SubCommands`, `MultiSelectModel`, `HasLUAShield`, and the module's private metadata value. Values that hide a verb from the menu (`ProgrammaticAccessOnly`, `LegacyDisable`) and alternate handler layouts such as `ExplorerCommandHandler` and `ExtendedSubCommandsKey` remain unsupported. Other named values are retained during item copy and move, and remain visible to the item reader. Windows only acts on names and data types it recognizes; storing an arbitrary value does not make it a Shell feature.
+The cmdlets reject names already handled by item properties, including the default display name, `Icon`, `MUIVerb`, `Extended`, `Position`, `AppliesTo`, `SubCommands`, `MultiSelectModel`, and `HasLUAShield`. Values that hide a verb from the menu (`ProgrammaticAccessOnly`, `LegacyDisable`) and alternate handler layouts such as `ExplorerCommandHandler` and `ExtendedSubCommandsKey` remain unsupported. Other named values are retained during item copy and move, and remain visible to the item reader. Windows only acts on names and data types it recognizes; storing an arbitrary value does not make it a Shell feature.
+
+Versions up to 0.3.0 stored user metadata as JSON in a `PSWindowsContextMenuManager.Metadata` value. That value is now an ordinary additional value: read it with `Get-WcmItemRegistryValue -Name PSWindowsContextMenuManager.Metadata` and delete it with `Remove-WcmItemRegistryValue`.
 
 For the Shell's verb layout and special values, see Microsoft's [Creating Shortcut Menu Handlers](https://learn.microsoft.com/en-us/windows/win32/shell/context-menu-handlers). The six value kinds map to the .NET [`RegistryValueKind`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.win32.registryvaluekind) types.
 

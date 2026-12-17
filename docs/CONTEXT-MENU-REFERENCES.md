@@ -13,14 +13,13 @@ This document records the Windows Shell documentation used to define the library
 | Menu position | `Position` (`Top`, `Bottom`) | Applies to root verbs in this supported static format. |
 | Selection behavior | `SelectionMode` (`Single`, `Batch`, `PerItem`) | Maps to `MultiSelectModel` values `Single`, `Player`, `Document`. This controls Shell visibility/activation policy, not the script's argument parser. Validate actual argument forwarding in Explorer before advertising batch-script support. |
 | Installation scope | `Scope` (`CurrentUser`, `LocalMachine`) | Physical registry hive chosen for the custom verb. |
-| User metadata | `Metadata` | Library-owned JSON value; it does not affect Shell behavior. |
 
 ## Additional Shell features assessed
 
 | Feature | Potential value | Recommendation |
 | --- | --- | --- |
 | `AppliesTo` / `DefaultAppliesTo` | Show a verb only when the selected item's Shell properties match an Advanced Query Syntax condition; optionally choose the default verb. | `AppliesTo` has a typed condition DSL with bounded property/operator/value inputs and `AllOf`/`AnyOf` composition. `DefaultAppliesTo` remains unsupported because it changes default-verb selection. |
-| `AttributeMask`, `AttributeValue`, `ImpliedSelectionModel` | Gate a static verb using Shell item attributes; the implied selection model distinguishes item verbs from background verbs. | Possible follow-up after the targets and supported attribute flags are specified. The fields are typed DWORDs, unlike string metadata. |
+| `AttributeMask`, `AttributeValue`, `ImpliedSelectionModel` | Gate a static verb using Shell item attributes; the implied selection model distinguishes item verbs from background verbs. | Possible follow-up after the targets and supported attribute flags are specified. The fields are typed DWORDs. |
 | `HasLUAShield` | Display a UAC shield overlay on the verb. | Exposed as `ShowUacShield` for command items. It is a display hint, not an elevation mechanism; the command must still implement elevation behavior. |
 | `Default` value on the parent `shell` key / `NeverDefault` | Influence the default verb for an association or prevent a verb from becoming default. | Defer: risky, association-level, and outside the current model of adding independent custom entries. |
 | `CommandFlags`, separators, localized resource strings (`MUIVerb`) | Influence menu layout, flags, separators, or localized labels. | Research case by case. Avoid undocumented numeric flags and resource-string formats until there is a concrete use case and tests. |

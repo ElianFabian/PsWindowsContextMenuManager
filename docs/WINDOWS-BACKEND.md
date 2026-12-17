@@ -1,13 +1,27 @@
 # Windows .NET backend
 
-`Wcm.Windows` is the Windows-specific .NET library used by `PSWindowsContextMenuManager`. Its first extraction contains the transactional registry store and the typed registry snapshots consumed by the existing PowerShell item classifier and mutation functions. The item-shape rules and PowerShell command semantics remain in the module for now.
+`Wcm.Windows` is the Windows-specific .NET library that holds all of `PSWindowsContextMenuManager`'s behavior. The PowerShell module is one front end over it; it is meant to be reusable from others, such as a CLI.
+
+| File | Contents |
+| --- | --- |
+| `RegistryStore.cs` | Transactional registry access (`RegistryTransaction`, `RegistryStore`). |
+| `MenuModel.cs` | Public enums and the `ContextMenuItem` and `MenuItemRegistryValue` snapshots. |
+| `MenuRegistry.cs` | `MenuRegistryRoot` and the internal mapping from target, scope and key path to registry keys. |
+| `MenuItemInspector.cs` | Internal classifier for supported command and group layouts. |
+| `ContextMenuReader.cs` | Read API. A reader can run inside a `RegistryTransaction` to see uncommitted changes. |
+| `ContextMenuEditor.cs` | Write API: `MenuItemChanges`, `PendingMenuChange<T>` and `ContextMenuEditor`. |
+| `MenuCondition.cs` | Typed `AppliesTo` conditions compiled to AQS. |
+| `MenuKeyPath.cs`, `MenuRegistryValues.cs` | Key path rules, and the reserved names and data rules for additional registry values. |
+| `RegistryEditorLauncher.cs` | Opens Registry Editor at a key. |
+
+Reader and editor constructors accept a `MenuRegistryRoot` for each scope; the tests use this to work on an isolated fixture under `HKCU\Software\Wcm.Tests.<guid>`.
 
 ## Runtime targets
 
 - Windows PowerShell 5.1 loads `net452/Wcm.Windows.dll`.
 - PowerShell 7 loads `netstandard2.0/Wcm.Windows.dll`.
 
-The module loader selects the assembly for the active PowerShell edition. When importing a source checkout without a built assembly, it compiles `Wcm.Windows/RegistryStore.cs` with `Add-Type`. Published module packages contain the compiled target assemblies and do not need the .NET SDK at import time.
+The module loader selects the assembly for the active PowerShell edition. When importing a source checkout without a built assembly, it compiles every `Wcm.Windows/*.cs` source file with `Add-Type`. Published module packages contain the compiled target assemblies and do not need the .NET SDK at import time.
 
 ## Build and test
 
@@ -21,4 +35,6 @@ The project restores `Microsoft.NETFramework.ReferenceAssemblies` for `net452` a
 
 ## Boundary
 
-The .NET assembly owns low-level Windows registry access and transaction handling. The PowerShell module continues to own cmdlet binding, pipeline behavior, path completion, PowerShell errors, `-WhatIf`, and `Wcm.MenuItem` snapshots. Future Windows domain operations can move into this assembly as a separate compatibility-checked step; this initial extraction does not claim that all menu semantics have moved out of PowerShell.
+The .NET assembly owns every menu rule: registry access and transactions, the supported layouts, validation and error messages, writes, additional registry values, conditions and key paths. Each editor operation runs in two phases. `Prepare…` validates the request inside a new transaction and returns a `PendingMenuChange` whose `Action` and `Target` describe it; `Commit()` writes and commits it, and `Dispose()` discards it. This lets a front end ask for confirmation, or show a preview, between validation and writing.
+
+The PowerShell module (`Private/Api.ps1`) only adapts the API: it binds parameters and pipeline input, calls `ShouldProcess` with the pending change's `Action` and `Target` before `Commit()`, reports errors as PowerShell errors, completes paths, and converts results to `Wcm.MenuItem` and `Wcm.ItemRegistryValue` objects. New behavior belongs in `Wcm.Windows`, with tests in `tests/ContextMenuEditor.Tests.ps1` or `tests/ContextMenuReader.Tests.ps1`.

@@ -12,15 +12,10 @@ class WcmMenuPathCompleter : System.Management.Automation.IArgumentCompleter {
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
     throw 'PSWindowsContextMenuManager requires Windows.'
 }
-$script:classes = @{ File = '*'; Directory = 'Directory'; Desktop = 'Directory\Background'; Drive = 'Drive' }
 $script:stores = @{
     Effective    = @{ Hive = 'ClassesRoot';   Name = 'HKEY_CLASSES_ROOT';  Anchor = '' }
     CurrentUser  = @{ Hive = 'CurrentUser';   Name = 'HKEY_CURRENT_USER';  Anchor = 'Software\Classes' }
     LocalMachine = @{ Hive = 'LocalMachine';  Name = 'HKEY_LOCAL_MACHINE'; Anchor = 'Software\Classes' }
-}
-$script:metadataName = 'PSWindowsContextMenuManager.Metadata'
-if ($PSVersionTable.PSEdition -eq 'Desktop') {
-    Add-Type -AssemblyName System.Runtime.Serialization -ErrorAction Stop
 }
 if (-not ('Wcm.Windows.RegistryStore' -as [type])) {
     $backendTarget = if ($PSVersionTable.PSEdition -eq 'Desktop') { 'net452' } else { 'netstandard2.0' }
@@ -29,21 +24,19 @@ if (-not ('Wcm.Windows.RegistryStore' -as [type])) {
         Add-Type -Path $backendAssembly -ErrorAction Stop
     }
     else {
-        $backendSource = Join-Path $PSScriptRoot '../Wcm.Windows/RegistryStore.cs'
-        if (-not (Test-Path -LiteralPath $backendSource -PathType Leaf)) {
-            $backendSource = Join-Path $PSScriptRoot 'Private/RegistryStore.cs'
-        }
-        if (-not (Test-Path -LiteralPath $backendSource -PathType Leaf)) {
+        $backendProject = Join-Path $PSScriptRoot '../Wcm.Windows'
+        $backendSources = @(Get-ChildItem -LiteralPath $backendProject -Filter '*.cs' -File -ErrorAction SilentlyContinue)
+        if (-not $backendSources.Count) {
             throw "The Wcm.Windows backend is missing. Build the Windows backend or install a packaged module."
         }
-        Add-Type -Path $backendSource -ErrorAction Stop
+        Add-Type -Path $backendSources.FullName -ErrorAction Stop
     }
 }
 $manifest = Import-PowerShellDataFile -LiteralPath "$PSScriptRoot/PSWindowsContextMenuManager.psd1"
 $previousPreference = $ErrorActionPreference
 try {
     $ErrorActionPreference = 'Stop'
-    foreach ($helper in 'Paths','Conditions','Items','RegistryValues','Mutations') {
+    foreach ($helper in 'Api') {
         . "$PSScriptRoot/Private/$helper.ps1"
     }
     foreach ($name in $manifest.FunctionsToExport) {

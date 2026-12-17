@@ -33,37 +33,20 @@ function Get-WcmItemRegistryValue {
         [string] $Name
     )
     process {
-        if ($PSCmdlet.ParameterSetName -eq 'Path') {
-            $paths = $LiteralKeyPath
-        }
-        else {
-            $paths = @($InputObject)
-        }
-        foreach ($valuePath in $paths) {
+        $paths = if ($PSCmdlet.ParameterSetName -eq 'Path') { $LiteralKeyPath } else { @($InputObject) }
+        $reader = New-WcmReader
+        foreach ($entry in $paths) {
             try {
                 $parameters = @{} + $PSBoundParameters
-                if ($PSCmdlet.ParameterSetName -eq 'Path') {
-                    $parameters['LiteralKeyPath'] = $valuePath
-                }
-                else {
-                    $parameters['InputObject'] = $valuePath
-                }
-                $location = Resolve-WcmItemReadLocation $parameters
-                $shape = Get-WcmRequiredShape $location
-                if ($PSCmdlet.ParameterSetName -eq 'Object' -and $shape.Type -ne $valuePath.Type) {
-                    throw "The item type at '$($location.RegistryPath)' has changed. Read the item again."
-                }
+                if ($PSCmdlet.ParameterSetName -eq 'Path') { $parameters['LiteralKeyPath'] = $entry }
+                else { $parameters['InputObject'] = $entry }
+                $ref = Resolve-WcmItemReference $parameters 'Effective'
+                $item = Invoke-WcmApi { $reader.GetItem($ref.Target, $ref.KeyPath, $ref.Scope, $ref.ExpectedType) }
                 if ($PSBoundParameters.ContainsKey('Name')) {
-                    Assert-WcmAdditionalValueName $Name
-                    if (-not $shape.AdditionalValues.ContainsKey($Name)) {
-                        throw "Additional registry value '$Name' does not exist on '$($location.KeyPath)'."
-                    }
-                    ConvertTo-WcmItemRegistryValue $location $shape.Type $Name $shape.AdditionalValues[$Name]
+                    ConvertTo-WcmItemRegistryValue (Invoke-WcmApi { $item.GetRegistryValue($Name) })
                 }
                 else {
-                    foreach ($entry in $shape.AdditionalValues.GetEnumerator() | Sort-Object Key) {
-                        ConvertTo-WcmItemRegistryValue $location $shape.Type $entry.Key $entry.Value
-                    }
+                    foreach ($value in $item.GetRegistryValues()) { ConvertTo-WcmItemRegistryValue $value }
                 }
             }
             catch {

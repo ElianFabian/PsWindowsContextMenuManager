@@ -21,11 +21,10 @@ function Test-WcmKeyPath {
         [string[]] $LiteralKeyPath
     )
     process {
+        $reader = New-WcmReader
         foreach ($keyPath in $LiteralKeyPath) {
-            try {
-                $loc = New-WcmLocation $Target $Scope $keyPath
-                $null -ne (Find-WcmShape $loc)
-            } catch { $PSCmdlet.WriteError($_) }
+            try { $null -ne (Invoke-WcmApi { $reader.TryGetItem($Target, $keyPath, $Scope) }) }
+            catch { $PSCmdlet.WriteError($_) }
         }
     }
 }

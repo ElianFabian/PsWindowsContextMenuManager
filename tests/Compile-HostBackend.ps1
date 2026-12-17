@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [string] $SourcePath,
+    [string[]] $SourcePath,
 
     [Parameter(Mandatory)]
     [string] $OutputAssembly

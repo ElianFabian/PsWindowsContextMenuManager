@@ -21,15 +21,13 @@ function ConvertTo-WcmRegistryPath {
         [string[]] $LiteralKeyPath
     )
     process {
+        $reader = New-WcmReader
         if (!$PSBoundParameters.ContainsKey('LiteralKeyPath')) {
-            (New-WcmLocation $Target $Scope '').RegistryPath
+            Invoke-WcmApi { $reader.GetRegistryPath($Target, $Scope, $null) }
         }
         foreach ($keyPath in $LiteralKeyPath) {
-            try {
-                $loc = New-WcmLocation $Target $Scope $keyPath
-                $null = Get-WcmRequiredShape $loc
-                $loc.RegistryPath
-            } catch { $PSCmdlet.WriteError($_) }
+            try { (Invoke-WcmApi { $reader.GetItem($Target, $keyPath, $Scope) }).RegistryPath }
+            catch { $PSCmdlet.WriteError($_) }
         }
     }
 }

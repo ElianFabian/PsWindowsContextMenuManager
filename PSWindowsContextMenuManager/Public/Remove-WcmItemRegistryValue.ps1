@@ -31,7 +31,11 @@ function Remove-WcmItemRegistryValue {
     )
     process {
         try {
-            Invoke-WcmItemRegistryValueChange 'Remove' $PSBoundParameters $PSCmdlet
+            $ref = Resolve-WcmItemReference $PSBoundParameters 'CurrentUser'
+            $editor = New-WcmEditor
+            $null = Invoke-WcmPendingChange {
+                $editor.PrepareRemoveRegistryValue($ref.Target, $ref.Scope, $ref.KeyPath, $Name, $ref.ExpectedType)
+            } $PSCmdlet
         }
         catch {
             $PSCmdlet.WriteError($_)

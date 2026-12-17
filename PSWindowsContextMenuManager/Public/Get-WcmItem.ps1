@@ -21,11 +21,10 @@ function Get-WcmItem {
         [string[]] $LiteralKeyPath
     )
     process {
+        $reader = New-WcmReader
         foreach ($keyPath in $LiteralKeyPath) {
-            try {
-                $loc = New-WcmLocation $Target $Scope $keyPath
-                ConvertTo-WcmItem $loc (Get-WcmRequiredShape $loc)
-            } catch { $PSCmdlet.WriteError($_) }
+            try { ConvertTo-WcmItem (Invoke-WcmApi { $reader.GetItem($Target, $keyPath, $Scope) }) }
+            catch { $PSCmdlet.WriteError($_) }
         }
     }
 }

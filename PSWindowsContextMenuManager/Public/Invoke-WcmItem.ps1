@@ -20,11 +20,11 @@ function Invoke-WcmItem {
         [string[]] $LiteralKeyPath
     )
     process {
+        $reader = New-WcmReader
         foreach ($keyPath in $LiteralKeyPath) {
             try {
-                $loc = New-WcmLocation $Target $Scope $keyPath
-                $null = Get-WcmRequiredShape $loc
-                Open-WcmRegistryEditor ($loc.RegistryPath.Substring('Registry::'.Length))
+                $item = Invoke-WcmApi { $reader.GetItem($Target, $keyPath, $Scope) }
+                Open-WcmRegistryEditor $item.RegistryPath
             } catch { $PSCmdlet.WriteError($_) }
         }
     }

@@ -21,10 +21,11 @@ function Test-WcmCommandItem {
         [string[]] $LiteralKeyPath
     )
     process {
+        $reader = New-WcmReader
         foreach ($keyPath in $LiteralKeyPath) {
             try {
-                $loc = New-WcmLocation $Target $Scope $keyPath
-                (Find-WcmShape $loc).Type -eq 'Command'
+                $item = Invoke-WcmApi { $reader.TryGetItem($Target, $keyPath, $Scope) }
+                $null -ne $item -and $item.Type -eq [Wcm.Windows.MenuItemType]::Command
             } catch { $PSCmdlet.WriteError($_) }
         }
     }
